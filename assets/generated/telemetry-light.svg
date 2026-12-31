@@ -69,7 +69,7 @@
 
       <rect x="942" y="12" width="230" height="24" rx="12" fill="rgba(255,255,255,0.88)" stroke="rgba(15,23,42,0.12)" stroke-width="1"/>
       <circle cx="957" cy="24" r="3.4" fill="#0284C7" class="live-pulse"/>
-      <text x="968" y="27.5" fill="#334155" font-size="9.4" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">GRAPHQL · 2026-12-31 09:36</text>
+      <text x="968" y="27.5" fill="#334155" font-size="9.4" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">GRAPHQL · 2026-12-31 09:39</text>
       <line x1="28" y1="43" x2="1172" y2="43" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
     </g>
 
@@ -77,21 +77,21 @@
     <g>
       <rect x="28" y="54" width="392" height="198" rx="13" fill="rgba(255,255,255,0.82)" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
       <text x="44" y="75" fill="#475569" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">LANGUAGE SPECTRUM</text>
-      <text x="404" y="75" text-anchor="end" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">806.9 KB INDEXED</text>
+      <text x="404" y="75" text-anchor="end" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">934.9 KB INDEXED</text>
 
       <!-- Animated Multi-Ring Holo Donut -->
       <circle cx="112" cy="158" r="61" fill="none" stroke="rgba(124,58,237,0.36)" stroke-width="1.15" stroke-dasharray="12 6 3 6" class="halo-spin"/>
       <circle cx="112" cy="158" r="49" fill="none" stroke="rgba(15,23,42,0.08)" stroke-width="11.5"/>
       <g class="donut-breath">
-      <circle cx="112" cy="158" r="49" fill="none" stroke="#0284C7" stroke-width="11.5" stroke-dasharray="185.19 122.69" stroke-dashoffset="0.00" transform="rotate(-90 112 158)"/>
-      <circle cx="112" cy="158" r="49" fill="none" stroke="#D97706" stroke-width="11.5" stroke-dasharray="77.77 230.11" stroke-dashoffset="-187.79" transform="rotate(-90 112 158)"/>
-      <circle cx="112" cy="158" r="49" fill="none" stroke="#CA8A04" stroke-width="11.5" stroke-dasharray="21.41 286.46" stroke-dashoffset="-268.16" transform="rotate(-90 112 158)"/>
-      <circle cx="112" cy="158" r="49" fill="none" stroke="#7C3AED" stroke-width="11.5" stroke-dasharray="6.31 301.57" stroke-dashoffset="-292.17" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#0284C7" stroke-width="11.5" stroke-dasharray="159.24 148.63" stroke-dashoffset="0.00" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#D97706" stroke-width="11.5" stroke-dasharray="67.12 240.76" stroke-dashoffset="-161.84" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#CA8A04" stroke-width="11.5" stroke-dasharray="58.87 249.01" stroke-dashoffset="-231.56" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#7C3AED" stroke-width="11.5" stroke-dasharray="5.45 302.43" stroke-dashoffset="-293.03" transform="rotate(-90 112 158)"/>
       <circle cx="112" cy="158" r="49" fill="none" stroke="#E11D48" stroke-width="11.5" stroke-dasharray="4.20 303.68" stroke-dashoffset="-301.08" transform="rotate(-90 112 158)"/>
       </g>
       <circle cx="112" cy="158" r="34" fill="#FFFFFF" fill-opacity="0.75"/>
       <g><line x1="148.0" y1="158.0" x2="152.0" y2="158.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="146.8" y1="167.3" x2="148.9" y2="167.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="143.2" y1="176.0" x2="145.1" y2="177.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="137.5" y1="183.5" x2="140.3" y2="186.3" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="130.0" y1="189.2" x2="131.1" y2="191.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="121.3" y1="192.8" x2="121.9" y2="194.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="112.0" y1="194.0" x2="112.0" y2="198.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="102.7" y1="192.8" x2="102.1" y2="194.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="94.0" y1="189.2" x2="92.9" y2="191.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="86.5" y1="183.5" x2="83.7" y2="186.3" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="80.8" y1="176.0" x2="78.9" y2="177.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="77.2" y1="167.3" x2="75.1" y2="167.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="76.0" y1="158.0" x2="72.0" y2="158.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="77.2" y1="148.7" x2="75.1" y2="148.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="80.8" y1="140.0" x2="78.9" y2="138.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="86.5" y1="132.5" x2="83.7" y2="129.7" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="94.0" y1="126.8" x2="92.9" y2="124.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="102.7" y1="123.2" x2="102.1" y2="121.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="112.0" y1="122.0" x2="112.0" y2="118.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="121.3" y1="123.2" x2="121.9" y2="121.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="130.0" y1="126.8" x2="131.1" y2="124.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="137.5" y1="132.5" x2="140.3" y2="129.7" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="143.2" y1="140.0" x2="145.1" y2="138.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="146.8" y1="148.7" x2="148.9" y2="148.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/></g>
-      <text x="112" y="160" text-anchor="middle" fill="#0F172A" font-size="16.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">63.7%</text>
+      <text x="112" y="160" text-anchor="middle" fill="#0F172A" font-size="16.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">55.0%</text>
       <text x="112" y="174" text-anchor="middle" fill="#0284C7" font-size="8.0" font-weight="800" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">TYPESCRIPT</text>
 
       <!-- Top 5 Languages Breakdown -->
@@ -99,35 +99,35 @@
       <g>
         <circle cx="196" cy="92.5" r="3.8" fill="#0284C7"/>
         <text x="207" y="96" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">TypeScript</text>
-        <text x="402" y="96" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">63.7%</text>
+        <text x="402" y="96" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">55.0%</text>
         <rect x="196" y="102.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
-        <rect x="196" y="102.5" width="131.3" height="3.6" rx="1.8" fill="#0284C7"/>
+        <rect x="196" y="102.5" width="113.3" height="3.6" rx="1.8" fill="#0284C7"/>
       </g>
       <g>
         <circle cx="196" cy="122.5" r="3.8" fill="#D97706"/>
         <text x="207" y="126" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Java</text>
-        <text x="402" y="126" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">26.4%</text>
+        <text x="402" y="126" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">22.7%</text>
         <rect x="196" y="132.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
-        <rect x="196" y="132.5" width="54.3" height="3.6" rx="1.8" fill="#D97706"/>
+        <rect x="196" y="132.5" width="46.9" height="3.6" rx="1.8" fill="#D97706"/>
       </g>
       <g>
         <circle cx="196" cy="152.5" r="3.8" fill="#CA8A04"/>
         <text x="207" y="156" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">JavaScript</text>
-        <text x="402" y="156" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">7.3%</text>
+        <text x="402" y="156" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">20.0%</text>
         <rect x="196" y="162.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
-        <rect x="196" y="162.5" width="14.9" height="3.6" rx="1.8" fill="#CA8A04"/>
+        <rect x="196" y="162.5" width="41.1" height="3.6" rx="1.8" fill="#CA8A04"/>
       </g>
       <g>
         <circle cx="196" cy="182.5" r="3.8" fill="#7C3AED"/>
         <text x="207" y="186" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">CSS</text>
-        <text x="402" y="186" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">2.1%</text>
+        <text x="402" y="186" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">1.8%</text>
         <rect x="196" y="192.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
         <rect x="196" y="192.5" width="6.5" height="3.6" rx="1.8" fill="#7C3AED"/>
       </g>
       <g>
         <circle cx="196" cy="212.5" r="3.8" fill="#E11D48"/>
         <text x="207" y="216" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">HTML</text>
-        <text x="402" y="216" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">0.5%</text>
+        <text x="402" y="216" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">0.4%</text>
         <rect x="196" y="222.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
         <rect x="196" y="222.5" width="6.5" height="3.6" rx="1.8" fill="#E11D48"/>
       </g>
@@ -141,10 +141,10 @@
       
       <g>
         <text x="452" y="98" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">YEARLY CONTRIBUTIONS</text>
-        <text x="760" y="98" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">97<tspan fill="#475569" font-size="9.2" font-weight="600"> · 85 COMMITS</tspan></text>
+        <text x="760" y="98" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">98<tspan fill="#475569" font-size="9.2" font-weight="600"> · 86 COMMITS</tspan></text>
         <rect x="452" y="106" width="308" height="7.5" rx="3.75" fill="rgba(15,23,42,0.08)"/>
-        <rect x="452" y="106" width="216.2" height="7.5" rx="3.75" fill="url(#tel-bar-ember)"/>
-        <circle cx="665.2" cy="109.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
+        <rect x="452" y="106" width="216.6" height="7.5" rx="3.75" fill="url(#tel-bar-ember)"/>
+        <circle cx="665.6" cy="109.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
       </g>
       <g>
         <text x="452" y="136" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">PUBLIC REPOSITORIES</text>
@@ -155,7 +155,7 @@
       </g>
       <g>
         <text x="452" y="174" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">ACTIVE BUILD DAYS</text>
-        <text x="760" y="174" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">31 DAYS<tspan fill="#475569" font-size="9.2" font-weight="600"> · AVG 3.1/DAY</tspan></text>
+        <text x="760" y="174" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">31 DAYS<tspan fill="#475569" font-size="9.2" font-weight="600"> · AVG 3.2/DAY</tspan></text>
         <rect x="452" y="182" width="308" height="7.5" rx="3.75" fill="rgba(15,23,42,0.08)"/>
         <rect x="452" y="182" width="161.5" height="7.5" rx="3.75" fill="url(#tel-bar-cyan)"/>
         <circle cx="610.5" cy="185.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
