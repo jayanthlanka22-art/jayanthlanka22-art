@@ -9,6 +9,10 @@ on:
       - main
     paths:
       - 'scripts/generate_live_svgs.mjs'
+      - 'scripts/frame_snake_svgs.mjs'
+      - 'scripts/lib/**'
+      - 'scripts/components/contrib_city.mjs'
+      - 'scripts/components/telemetry.mjs'
       - '.github/workflows/profile-studio.yml'
 
 permissions:
@@ -38,18 +42,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: jayanthlanka22-art
 
-      - name: Generate obsidian & molten tungsten contribution snake SVGs
+      - name: Generate raw Obsidian & Molten Tungsten contribution snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: jayanthlanka22-art
           outputs: |
-            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#FF6A1A&color_dots=#161920,#3D2417,#7C3414,#C24914,#FF6A1A
-            assets/generated/snake-light.svg?palette=github-light&color_snake=#E8540D&color_dots=#ECEEF2,#FAD9C5,#F4A476,#EA6A2A,#E8540D
+            assets/generated/.tmp-snake-dark.svg?palette=github-dark&color_snake=#FF6A1A&color_dots=#161920,#3D2417,#7C3414,#C24914,#FF6A1A
+            assets/generated/.tmp-snake-light.svg?palette=github-light&color_snake=#E8540D&color_dots=#ECEEF2,#FAD9C5,#F4A476,#EA6A2A,#E8540D
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Frame live contribution snakes inside 06 // Contribution Matrix studio chassis
+        run: node scripts/frame_snake_svgs.mjs
+
       - name: Commit & push updated live assets
         run: |
+          rm -f assets/generated/.tmp-snake-*.svg
           git add assets/generated/
           if git diff --cached --quiet; then
             echo "No changes in assets/generated/ — skipping commit."
@@ -57,5 +65,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(studio): refresh live 3D topology, telemetry & snake [skip ci]"
+          git commit -m "chore(studio): refresh live 3D topology, telemetry & framed snake [skip ci]"
           git push

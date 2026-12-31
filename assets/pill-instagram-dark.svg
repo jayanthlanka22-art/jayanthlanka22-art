@@ -1,11 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 42" width="156" height="42" role="img" aria-label="INSTAGRAM — @Kazuya_lanka">
-  <rect x="0.75" y="0.75" width="154.5" height="40.5" rx="10" fill="#111318" stroke="#23262F" stroke-width="1"/>
-  <line x1="12" y1="1.75" x2="144" y2="1.75" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-linecap="round"/>
-  <rect x="9" y="9" width="24" height="24" rx="6" fill="#1A1D26" stroke="#2A2E3A" stroke-width="1"/>
-  <g transform="translate(13.5, 13.5) scale(0.625)" fill="none" stroke="#DCE4F0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 228 54" width="228" height="54" role="img" aria-label="04 INSTAGRAM — @Kazuya_lanka">
+  <defs>
+    <clipPath id="kc-instagram-dark-clip">
+      <rect x="0.5" y="0.5" width="227" height="53" rx="11"/>
+    </clipPath>
+    <linearGradient id="kc-instagram-dark-face" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="54">
+      <stop offset="0%" stop-color="#14171F"/>
+      <stop offset="56%" stop-color="#111319"/>
+      <stop offset="100%" stop-color="#0C0E13"/>
+    </linearGradient>
+    <linearGradient id="kc-instagram-dark-skirt" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="0" y2="54">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#kc-instagram-dark-clip)">
+    <!-- Machined Keycap Face -->
+    <rect x="0" y="0" width="228" height="54" fill="url(#kc-instagram-dark-face)"/>
+    <rect x="0" y="48" width="228" height="6" fill="url(#kc-instagram-dark-skirt)"/>
+
+    <!-- Inner Top Specular Catchlight Bevel and Bottom Inner Rim Shadow -->
+    <line x1="11.5" y1="1.5" x2="216.5" y2="1.5" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-linecap="round"/>
+    <line x1="11.5" y1="52.5" x2="216.5" y2="52.5" stroke="rgba(0,0,0,0.62)" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Recessed 32x32 Keywell (x=11, y=11, rx=7) -->
+    <rect x="11.5" y="11.5" width="31" height="31" rx="7" fill="#1A1D26" stroke="#1C1F28" stroke-width="1"/>
+    <line x1="16" y1="12.5" x2="38" y2="12.5" stroke="rgba(0,0,0,0.42)" stroke-width="1" stroke-linecap="round"/>
+    <line x1="16" y1="41.5" x2="38" y2="41.5" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Bespoke 16px Monochrome Geometric Vector Glyph (centered at 27, 27) -->
+    <g transform="translate(19, 19)">
+      <rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3.4" fill="none" stroke="#DCE4F0" stroke-width="1.45"/>
+        <circle cx="8" cy="8" r="3.05" fill="none" stroke="#DCE4F0" stroke-width="1.45"/>
+        <circle cx="11.65" cy="4.35" r="0.95" fill="#DCE4F0"/>
+    </g>
+
+    <!-- Optically Centered Label and Mono Sub-Label -->
+    <text x="53" y="24" fill="#F4F5F7" font-size="12" font-weight="800" letter-spacing="0.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">INSTAGRAM</text>
+    <text x="53" y="39" fill="#7A8291" font-size="10" font-weight="600" letter-spacing="0.2" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">@Kazuya_lanka</text>
+
+    <!-- Top-Right Recessed Hardware Key Index -->
+    <text x="216" y="15.5" text-anchor="end" fill="#4B5262" font-size="8" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">04</text>
   </g>
-  <text x="41" y="18.8" fill="#F4F5F7" font-size="10.2" font-weight="800" letter-spacing="0.65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">INSTAGRAM</text>
-  <text x="41" y="31.5" fill="#6B7280" font-size="8.8" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">@Kazuya_lanka</text>
-  <circle cx="144" cy="11.5" r="1.6" fill="#3F4554" fill-opacity="0.7"/>
+
+  <!-- Crisp 1px Outer Machined Perimeter -->
+  <rect x="0.5" y="0.5" width="227" height="53" rx="11" fill="none" stroke="#23262F" stroke-width="1"/>
 </svg>

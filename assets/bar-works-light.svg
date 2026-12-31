@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 38" width="100%" role="img" aria-label="04 SELECTED PUBLIC WORKS — CLICK ANY CARD TO EXPLORE REPOSITORY · 4 CORE BUILDS">
+  <defs>
+    <clipPath id="works-bar-clip">
+      <rect x="0.5" y="0.5" width="1199" height="37" rx="10"/>
+    </clipPath>
+    <linearGradient id="works-bar-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="38">
+      <stop offset="0%" stop-color="#FAFAFB"/>
+      <stop offset="100%" stop-color="#F3F5F8"/>
+    </linearGradient>
+    <radialGradient id="works-bar-spot" gradientUnits="userSpaceOnUse" cx="600" cy="19" r="540">
+      <stop offset="0%" stop-color="#F2F4F7" stop-opacity="0.78"/>
+      <stop offset="68%" stop-color="#FAFAFB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FAFAFB" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#works-bar-clip)">
+    <rect x="0" y="0" width="1200" height="38" fill="url(#works-bar-bg)"/>
+    <rect x="0" y="0" width="1200" height="38" fill="url(#works-bar-spot)"/>
+    <rect x="0" y="0" width="1200" height="38" fill="#F4F5F8" fill-opacity="0.62"/>
+    <text x="28" y="22.8" fill="#4B5563" font-size="10" font-weight="700" letter-spacing="1.5" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace"><tspan fill="#E8540D">04</tspan> // SELECTED PUBLIC WORKS</text>
+    <text x="1172" y="22.8" text-anchor="end" fill="#646C7A" font-size="9.5" font-weight="600" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">CLICK ANY CARD TO EXPLORE REPOSITORY · 4 CORE BUILDS</text>
+  </g>
+  <g id="works-bar-frame">
+    <line x1="10" y1="1.5" x2="1190" y2="1.5" stroke="rgba(255,255,255,0.92)" stroke-width="1" stroke-linecap="round"/>
+    <path d="M8 15V8H15M1185 8H1192V15M8 23V30H15M1185 30H1192V23" fill="none" stroke="#B8C0CE" stroke-width="1" stroke-linecap="square"/>
+    <rect x="0.5" y="0.5" width="1199" height="37" rx="10" fill="none" stroke="#DDE1E9" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,245 +1,285 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 276" width="100%" role="img" aria-label="Studio Pipeline — Blender Shader-Node Graph">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 284" width="100%" role="img" aria-label="05 Studio Pipeline — Authentic Blender Shader-Node Graph">
   <defs>
-    <clipPath id="pl-clip">
-      <rect x="0.5" y="0.5" width="1199" height="275" rx="14"/>
+    <clipPath id="pipeline-clip">
+      <rect x="0.5" y="0.5" width="1199" height="283" rx="14"/>
     </clipPath>
-    <pattern id="dot-matrix" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="1" fill="rgba(107,114,128,0.18)"/>
+    <linearGradient id="pipeline-bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="284">
+      <stop offset="0%" stop-color="#FAFAFB"/>
+      <stop offset="100%" stop-color="#F3F5F8"/>
+    </linearGradient>
+    <radialGradient id="pipeline-spot" gradientUnits="userSpaceOnUse" cx="600" cy="155" r="620">
+      <stop offset="0%" stop-color="#F2F4F7" stop-opacity="0.78"/>
+      <stop offset="68%" stop-color="#FAFAFB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FAFAFB" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="pl-dot-matrix" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#D5DCE6"/>
     </pattern>
-    <linearGradient id="noodle-hot-1" gradientUnits="userSpaceOnUse" x1="374" y1="0" x2="432" y2="0">
+    <filter id="pl-node-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+    <linearGradient id="pl-noodle-hot-1" gradientUnits="userSpaceOnUse" x1="373" y1="0" x2="437" y2="0">
       <stop offset="0%" stop-color="#E8540D"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="noodle-mono-1" gradientUnits="userSpaceOnUse" x1="374" y1="0" x2="432" y2="0">
+    <linearGradient id="pl-noodle-mono-1" gradientUnits="userSpaceOnUse" x1="373" y1="0" x2="437" y2="0">
       <stop offset="0%" stop-color="#64748B"/>
       <stop offset="100%" stop-color="#94A3B8"/>
     </linearGradient>
-    <linearGradient id="noodle-hot-2" gradientUnits="userSpaceOnUse" x1="768" y1="0" x2="826" y2="0">
+    <linearGradient id="pl-noodle-hot-2" gradientUnits="userSpaceOnUse" x1="763" y1="0" x2="827" y2="0">
       <stop offset="0%" stop-color="#E8540D"/>
       <stop offset="100%" stop-color="#475569"/>
     </linearGradient>
-    <linearGradient id="noodle-mono-2" gradientUnits="userSpaceOnUse" x1="768" y1="0" x2="826" y2="0">
+    <linearGradient id="pl-noodle-mono-2" gradientUnits="userSpaceOnUse" x1="763" y1="0" x2="827" y2="0">
       <stop offset="0%" stop-color="#64748B"/>
       <stop offset="100%" stop-color="#94A3B8"/>
     </linearGradient>
-    <path id="np1" d="M 374 115 C 403 115, 403 151, 432 151"/>
-    <path id="np2" d="M 374 151 C 403 151, 403 115, 432 115"/>
-    <path id="np3" d="M 374 187 C 395 177, 411 197, 432 187"/>
-    <path id="np4" d="M 768 115 C 797 115, 797 151, 826 151"/>
-    <path id="np5" d="M 768 151 C 797 151, 797 115, 826 115"/>
-    <path id="np6" d="M 768 187 C 789 177, 805 197, 826 187"/>
+    <path id="pl-n1" d="M 373 118 C 405 118, 405 155, 437 155"/>
+    <path id="pl-n2" d="M 373 155 C 405 155, 405 118, 437 118"/>
+    <path id="pl-n3" d="M 373 192 C 395 182, 415 202, 437 192"/>
+    <path id="pl-n4" d="M 763 118 C 795 118, 795 155, 827 155"/>
+    <path id="pl-n5" d="M 763 155 C 795 155, 795 118, 827 118"/>
+    <path id="pl-n6" d="M 763 192 C 785 182, 805 202, 827 192"/>
   </defs>
 
   <style>
-    @keyframes flowDash{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
-    @keyframes sockPulse{0%,100%{opacity:.22}50%{opacity:.72}}
-    @keyframes liveLed{0%,100%{opacity:1}50%{opacity:.28}}
-    .noodle-flow{animation:flowDash 2.0s linear infinite}
-    .sock-pulse{animation:sockPulse 2.6s ease-in-out infinite}
-    .live-led{animation:liveLed 2.2s ease-in-out infinite}
+    @keyframes plFlowDash{from{stroke-dashoffset:0}to{stroke-dashoffset:-24}}
+    @keyframes plSockPulse{0%,100%{opacity:.22}50%{opacity:.72}}
+    .pl-noodle-flow{animation:plFlowDash 2.0s linear infinite}
+    .pl-sock-pulse{animation:plSockPulse 2.6s ease-in-out infinite}
   </style>
 
-  <g clip-path="url(#pl-clip)">
-    <rect x="0" y="0" width="1200" height="276" fill="#FAFAFB"/>
-    <rect x="0" y="40" width="1200" height="236" fill="url(#dot-matrix)"/>
+  <g clip-path="url(#pipeline-clip)">
+    <rect x="0" y="0" width="1200" height="284" fill="url(#pipeline-bg)"/>
+    <rect x="0" y="0" width="1200" height="284" fill="url(#pipeline-spot)"/>
+    <rect x="0" y="40" width="1200" height="244" fill="url(#pl-dot-matrix)"/>
 
-    <!-- Unified Top Studio Header Bar (40px) -->
-    
-    <rect x="0" y="0" width="1200" height="40" fill="#F4F5F8"/>
-    <line x1="0" y1="40" x2="1200" y2="40" stroke="#E2E5EC" stroke-width="1"/>
-    <text x="28" y="24" fill="#4B5563" font-size="10" font-weight="700" letter-spacing="1.5" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace"><tspan fill="#E8540D">05</tspan> // STUDIO PIPELINE</text>
-    
-    <circle cx="980" cy="20.5" r="4.5" fill="#E8540D" fill-opacity="0.22" class="live-led"/>
-    <circle cx="980" cy="20.5" r="2.4" fill="#E8540D"/>
-    <text x="1172" y="24" text-anchor="end" fill="#6B7280" font-size="10" font-weight="600" letter-spacing="1.2" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">BLENDER NODE GRAPH · LIVE</text>
+    <!-- Unified 40px Studio Console Header -->
+    <g>
+      <rect x="0" y="0" width="1200" height="40" fill="#F4F5F8"/>
+      <text x="28" y="24" fill="#4B5563" font-size="10" font-weight="700" letter-spacing="1.5" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace"><tspan fill="#E8540D">05</tspan> // STUDIO PIPELINE</text>
+      <g>
+        <rect x="984" y="8" width="188" height="24" rx="12" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
+        <circle cx="997" cy="20" r="5" fill="#E8540D" fill-opacity="0.24"><animate attributeName="fill-opacity" values="0.14;0.42;0.14" dur="2.2s" repeatCount="indefinite"/></circle>
+        <circle cx="997" cy="20" r="2.6" fill="#E8540D"/>
+        <text x="1008" y="23.4" fill="#0E1014" font-size="9.2" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">BLENDER NODE GRAPH · LIVE</text>
+      </g>
+      <line x1="0" y1="40" x2="1200" y2="40" stroke="#DDE1E9" stroke-width="1"/>
+    </g>
 
-    <!-- S-Curve Bezier Noodles -->
-    
-    <path d="M 374 115 C 403 115, 403 151, 432 151" fill="none" stroke="url(#noodle-hot-1)" stroke-width="4.8" stroke-opacity="0.14" stroke-linecap="round"/>
-    <path d="M 374 115 C 403 115, 403 151, 432 151" fill="none" stroke="url(#noodle-hot-1)" stroke-width="2.1" stroke-linecap="round"/>
-    <path d="M 374 115 C 403 115, 403 151, 432 151" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.65" stroke-dasharray="3 9" class="noodle-flow"/>
-    <path d="M 374 151 C 403 151, 403 115, 432 115" fill="none" stroke="url(#noodle-mono-1)" stroke-width="3.6" stroke-opacity="0.10" stroke-linecap="round"/>
-    <path d="M 374 151 C 403 151, 403 115, 432 115" fill="none" stroke="url(#noodle-mono-1)" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M 374 151 C 403 151, 403 115, 432 115" fill="none" stroke="#475569" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="3 9" class="noodle-flow"/>
-    <path d="M 374 187 C 395 177, 411 197, 432 187" fill="none" stroke="url(#noodle-mono-1)" stroke-width="3.6" stroke-opacity="0.10" stroke-linecap="round"/>
-    <path d="M 374 187 C 395 177, 411 197, 432 187" fill="none" stroke="url(#noodle-mono-1)" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M 374 187 C 395 177, 411 197, 432 187" fill="none" stroke="#475569" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="3 9" class="noodle-flow"/>
-    <path d="M 768 115 C 797 115, 797 151, 826 151" fill="none" stroke="url(#noodle-hot-2)" stroke-width="4.8" stroke-opacity="0.14" stroke-linecap="round"/>
-    <path d="M 768 115 C 797 115, 797 151, 826 151" fill="none" stroke="url(#noodle-hot-2)" stroke-width="2.1" stroke-linecap="round"/>
-    <path d="M 768 115 C 797 115, 797 151, 826 151" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.65" stroke-dasharray="3 9" class="noodle-flow"/>
-    <path d="M 768 151 C 797 151, 797 115, 826 115" fill="none" stroke="url(#noodle-mono-2)" stroke-width="3.6" stroke-opacity="0.10" stroke-linecap="round"/>
-    <path d="M 768 151 C 797 151, 797 115, 826 115" fill="none" stroke="url(#noodle-mono-2)" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M 768 151 C 797 151, 797 115, 826 115" fill="none" stroke="#475569" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="3 9" class="noodle-flow"/>
-    <path d="M 768 187 C 789 177, 805 197, 826 187" fill="none" stroke="url(#noodle-mono-2)" stroke-width="3.6" stroke-opacity="0.10" stroke-linecap="round"/>
-    <path d="M 768 187 C 789 177, 805 197, 826 187" fill="none" stroke="url(#noodle-mono-2)" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M 768 187 C 789 177, 805 197, 826 187" fill="none" stroke="#475569" stroke-width="0.9" stroke-opacity="0.28" stroke-dasharray="3 9" class="noodle-flow"/>
+    <!-- 3 Authentic Blender Studio Node Panels -->
+    <g>
+      <!-- Soft studio elevation shadow behind panel -->
+      <rect x="47" y="58" width="326" height="200" rx="10" fill="#FFFFFF" filter="url(#pl-node-shadow)"/>
+      <!-- Crisp node panel body -->
+      <rect x="47" y="58" width="326" height="200" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
+      <!-- Authentic Blender dark-studio node header -->
+      <path d="M 47.5 68 A 9.5 9.5 0 0 1 57 58.5 L 363 58.5 A 9.5 9.5 0 0 1 372.5 68 L 372.5 92 L 47.5 92 Z" fill="#F1F3F7"/>
+      <!-- 2px crisp top accent cap -->
+      <rect x="57" y="58.5" width="306" height="2" rx="1" fill="#E8540D"/>
+      <line x1="47" y1="92" x2="373" y2="92" stroke="#DDE1E9" stroke-width="1"/>
+      <!-- Authentic Blender collapse chevron -->
+      <path d="M 61 72.8 L 68.5 72.8 L 64.75 78.2 Z" fill="#4B5563"/>
+      <text x="75" y="78.8" fill="#0E1014" font-size="11" font-weight="800" letter-spacing="0.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">3D &amp; PBR ART</text>
+      <text x="359" y="78.8" text-anchor="end" fill="#E8540D" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">NODE 01</text>
+      <rect x="59" y="103" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="69" y="116" width="4" height="4" rx="1" fill="#E8540D"/>
+      <text x="79" y="121.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Blender 5.x</text>
+      <text x="353" y="121.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Hard-Surface &amp; UVs</text>
+      <rect x="59" y="140" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="69" y="153" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="79" y="158.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Cycles Baking</text>
+      <text x="353" y="158.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">ORM · Normal · Emissive</text>
+      <rect x="59" y="177" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="69" y="190" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="79" y="195.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Look-Dev</text>
+      <text x="353" y="195.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Shader Nodes &amp; Lighting</text>
+      <rect x="59" y="214" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="69" y="227" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="79" y="232.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Motion &amp; Edit</text>
+      <text x="353" y="232.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Turntables &amp; Shorts</text>
+    </g>
+    <g>
+      <!-- Soft studio elevation shadow behind panel -->
+      <rect x="437" y="58" width="326" height="200" rx="10" fill="#FFFFFF" filter="url(#pl-node-shadow)"/>
+      <!-- Crisp node panel body -->
+      <rect x="437" y="58" width="326" height="200" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
+      <!-- Authentic Blender dark-studio node header -->
+      <path d="M 437.5 68 A 9.5 9.5 0 0 1 447 58.5 L 753 58.5 A 9.5 9.5 0 0 1 762.5 68 L 762.5 92 L 437.5 92 Z" fill="#F1F3F7"/>
+      <!-- 2px crisp top accent cap -->
+      <rect x="447" y="58.5" width="306" height="2" rx="1" fill="#334155"/>
+      <line x1="437" y1="92" x2="763" y2="92" stroke="#DDE1E9" stroke-width="1"/>
+      <!-- Authentic Blender collapse chevron -->
+      <path d="M 451 72.8 L 458.5 72.8 L 454.75 78.2 Z" fill="#4B5563"/>
+      <text x="465" y="78.8" fill="#0E1014" font-size="11" font-weight="800" letter-spacing="0.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">REAL-TIME ENGINE</text>
+      <text x="749" y="78.8" text-anchor="end" fill="#646C7A" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">NODE 02</text>
+      <rect x="449" y="103" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="459" y="116" width="4" height="4" rx="1" fill="#E8540D"/>
+      <text x="469" y="121.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Google Filament</text>
+      <text x="743" y="121.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Vulkan · GLES 3 · ACES</text>
+      <rect x="449" y="140" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="459" y="153" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="469" y="158.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">glTF 2.0 / gltfio</text>
+      <text x="743" y="158.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Instanced PBR Rigs</text>
+      <rect x="449" y="177" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="459" y="190" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="469" y="195.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Three.js &amp; R3F</text>
+      <text x="743" y="195.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">WebGL Shaders &amp; Scenes</text>
+      <rect x="449" y="214" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="459" y="227" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="469" y="232.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Android 120 Hz</text>
+      <text x="743" y="232.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Kotlin · Zero-GC Pools</text>
+    </g>
+    <g>
+      <!-- Soft studio elevation shadow behind panel -->
+      <rect x="827" y="58" width="326" height="200" rx="10" fill="#FFFFFF" filter="url(#pl-node-shadow)"/>
+      <!-- Crisp node panel body -->
+      <rect x="827" y="58" width="326" height="200" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
+      <!-- Authentic Blender dark-studio node header -->
+      <path d="M 827.5 68 A 9.5 9.5 0 0 1 837 58.5 L 1143 58.5 A 9.5 9.5 0 0 1 1152.5 68 L 1152.5 92 L 827.5 92 Z" fill="#F1F3F7"/>
+      <!-- 2px crisp top accent cap -->
+      <rect x="837" y="58.5" width="306" height="2" rx="1" fill="#6B7280"/>
+      <line x1="827" y1="92" x2="1153" y2="92" stroke="#DDE1E9" stroke-width="1"/>
+      <!-- Authentic Blender collapse chevron -->
+      <path d="M 841 72.8 L 848.5 72.8 L 844.75 78.2 Z" fill="#4B5563"/>
+      <text x="855" y="78.8" fill="#0E1014" font-size="11" font-weight="800" letter-spacing="0.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">FULL-STACK SYSTEMS</text>
+      <text x="1139" y="78.8" text-anchor="end" fill="#646C7A" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">NODE 03</text>
+      <rect x="839" y="103" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="849" y="116" width="4" height="4" rx="1" fill="#E8540D"/>
+      <text x="859" y="121.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">TypeScript &amp; React</text>
+      <text x="1133" y="121.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Vite · Tailwind · Motion</text>
+      <rect x="839" y="140" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="849" y="153" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="859" y="158.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Node.js &amp; Express</text>
+      <text x="1133" y="158.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">REST · Socket.IO · Zod</text>
+      <rect x="839" y="177" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="849" y="190" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="859" y="195.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Java &amp; Python</text>
+      <text x="1133" y="195.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">OOP Systems &amp; Algos</text>
+      <rect x="839" y="214" width="302" height="30" rx="5" fill="#F3F4F6" stroke="#E6E9F0" stroke-width="1"/>
+      <rect x="849" y="227" width="4" height="4" rx="1" fill="#646C7A"/>
+      <text x="859" y="232.8" fill="#0E1014" font-size="10.8" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">MongoDB &amp; Prisma</text>
+      <text x="1133" y="232.8" text-anchor="end" fill="#4B5563" font-size="9.2" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">SQL · JWT Auth Flows</text>
+    </g>
 
-    <!-- Traveling Signal Orbs -->
-    
+    <!-- 6 Organic S-Curve Cubic Bezier Noodles -->
+    <path d="M 373 118 C 405 118, 405 155, 437 155" fill="none" stroke="url(#pl-noodle-hot-1)" stroke-width="4.8" stroke-opacity="0.14" stroke-linecap="round"/>
+    <path d="M 373 118 C 405 118, 405 155, 437 155" fill="none" stroke="url(#pl-noodle-hot-1)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 373 118 C 405 118, 405 155, 437 155" fill="none" stroke="#FFF2E8" stroke-width="0.9" stroke-opacity="0.68" stroke-dasharray="3 9" class="pl-noodle-flow"/>
+    <path d="M 373 155 C 405 155, 405 118, 437 118" fill="none" stroke="url(#pl-noodle-mono-1)" stroke-width="3.4" stroke-opacity="0.10" stroke-linecap="round"/>
+    <path d="M 373 155 C 405 155, 405 118, 437 118" fill="none" stroke="url(#pl-noodle-mono-1)" stroke-width="1.45" stroke-linecap="round"/>
+    <path d="M 373 155 C 405 155, 405 118, 437 118" fill="none" stroke="#334155" stroke-width="0.9" stroke-opacity="0.30" stroke-dasharray="3 9" class="pl-noodle-flow"/>
+    <path d="M 373 192 C 395 182, 415 202, 437 192" fill="none" stroke="url(#pl-noodle-mono-1)" stroke-width="3.4" stroke-opacity="0.10" stroke-linecap="round"/>
+    <path d="M 373 192 C 395 182, 415 202, 437 192" fill="none" stroke="url(#pl-noodle-mono-1)" stroke-width="1.45" stroke-linecap="round"/>
+    <path d="M 373 192 C 395 182, 415 202, 437 192" fill="none" stroke="#334155" stroke-width="0.9" stroke-opacity="0.30" stroke-dasharray="3 9" class="pl-noodle-flow"/>
+    <path d="M 763 118 C 795 118, 795 155, 827 155" fill="none" stroke="url(#pl-noodle-hot-2)" stroke-width="4.8" stroke-opacity="0.14" stroke-linecap="round"/>
+    <path d="M 763 118 C 795 118, 795 155, 827 155" fill="none" stroke="url(#pl-noodle-hot-2)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 763 118 C 795 118, 795 155, 827 155" fill="none" stroke="#FFF2E8" stroke-width="0.9" stroke-opacity="0.68" stroke-dasharray="3 9" class="pl-noodle-flow"/>
+    <path d="M 763 155 C 795 155, 795 118, 827 118" fill="none" stroke="url(#pl-noodle-mono-2)" stroke-width="3.4" stroke-opacity="0.10" stroke-linecap="round"/>
+    <path d="M 763 155 C 795 155, 795 118, 827 118" fill="none" stroke="url(#pl-noodle-mono-2)" stroke-width="1.45" stroke-linecap="round"/>
+    <path d="M 763 155 C 795 155, 795 118, 827 118" fill="none" stroke="#334155" stroke-width="0.9" stroke-opacity="0.30" stroke-dasharray="3 9" class="pl-noodle-flow"/>
+    <path d="M 763 192 C 785 182, 805 202, 827 192" fill="none" stroke="url(#pl-noodle-mono-2)" stroke-width="3.4" stroke-opacity="0.10" stroke-linecap="round"/>
+    <path d="M 763 192 C 785 182, 805 202, 827 192" fill="none" stroke="url(#pl-noodle-mono-2)" stroke-width="1.45" stroke-linecap="round"/>
+    <path d="M 763 192 C 785 182, 805 202, 827 192" fill="none" stroke="#334155" stroke-width="0.9" stroke-opacity="0.30" stroke-dasharray="3 9" class="pl-noodle-flow"/>
+
+    <!-- Staggered Traveling Tungsten and Titanium Signal Orbs -->
     <g>
       <circle r="4.8" fill="#E8540D" fill-opacity="0.34">
-        <animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#np1"/></animateMotion>
+        <animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#pl-n1"/></animateMotion>
       </circle>
-      <circle r="2.3" fill="#E8540D">
-        <animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#np1"/></animateMotion>
-      </circle>
-    </g>
-    <g>
-      <circle r="3.6" fill="#475569" fill-opacity="0.34">
-        <animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite"><mpath href="#np2"/></animateMotion>
-      </circle>
-      <circle r="1.7" fill="#475569">
-        <animateMotion dur="2.8s" begin="0.8s" repeatCount="indefinite"><mpath href="#np2"/></animateMotion>
+      <circle r="2.2" fill="#E8540D">
+        <animateMotion dur="2.4s" begin="0s" repeatCount="indefinite"><mpath href="#pl-n1"/></animateMotion>
       </circle>
     </g>
     <g>
-      <circle r="3.6" fill="#4B5563" fill-opacity="0.34">
-        <animateMotion dur="2.5s" begin="1.3s" repeatCount="indefinite"><mpath href="#np3"/></animateMotion>
+      <circle r="3.5" fill="#334155" fill-opacity="0.34">
+        <animateMotion dur="2.9s" begin="-0.8s" repeatCount="indefinite"><mpath href="#pl-n2"/></animateMotion>
       </circle>
-      <circle r="1.7" fill="#475569">
-        <animateMotion dur="2.5s" begin="1.3s" repeatCount="indefinite"><mpath href="#np3"/></animateMotion>
+      <circle r="1.6" fill="#334155">
+        <animateMotion dur="2.9s" begin="-0.8s" repeatCount="indefinite"><mpath href="#pl-n2"/></animateMotion>
+      </circle>
+    </g>
+    <g>
+      <circle r="3.5" fill="#64748B" fill-opacity="0.34">
+        <animateMotion dur="2.6s" begin="-1.4s" repeatCount="indefinite"><mpath href="#pl-n3"/></animateMotion>
+      </circle>
+      <circle r="1.6" fill="#334155">
+        <animateMotion dur="2.6s" begin="-1.4s" repeatCount="indefinite"><mpath href="#pl-n3"/></animateMotion>
       </circle>
     </g>
     <g>
       <circle r="4.8" fill="#E8540D" fill-opacity="0.34">
-        <animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#np4"/></animateMotion>
+        <animateMotion dur="2.4s" begin="-0.45s" repeatCount="indefinite"><mpath href="#pl-n4"/></animateMotion>
       </circle>
-      <circle r="2.3" fill="#E8540D">
-        <animateMotion dur="2.4s" begin="0.5s" repeatCount="indefinite"><mpath href="#np4"/></animateMotion>
-      </circle>
-    </g>
-    <g>
-      <circle r="3.6" fill="#475569" fill-opacity="0.34">
-        <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#np5"/></animateMotion>
-      </circle>
-      <circle r="1.7" fill="#475569">
-        <animateMotion dur="2.8s" begin="1.4s" repeatCount="indefinite"><mpath href="#np5"/></animateMotion>
+      <circle r="2.2" fill="#E8540D">
+        <animateMotion dur="2.4s" begin="-0.45s" repeatCount="indefinite"><mpath href="#pl-n4"/></animateMotion>
       </circle>
     </g>
     <g>
-      <circle r="3.6" fill="#4B5563" fill-opacity="0.34">
-        <animateMotion dur="2.5s" begin="0.2s" repeatCount="indefinite"><mpath href="#np6"/></animateMotion>
+      <circle r="3.5" fill="#334155" fill-opacity="0.34">
+        <animateMotion dur="2.9s" begin="-1.35s" repeatCount="indefinite"><mpath href="#pl-n5"/></animateMotion>
       </circle>
-      <circle r="1.7" fill="#475569">
-        <animateMotion dur="2.5s" begin="0.2s" repeatCount="indefinite"><mpath href="#np6"/></animateMotion>
+      <circle r="1.6" fill="#334155">
+        <animateMotion dur="2.9s" begin="-1.35s" repeatCount="indefinite"><mpath href="#pl-n5"/></animateMotion>
+      </circle>
+    </g>
+    <g>
+      <circle r="3.5" fill="#64748B" fill-opacity="0.34">
+        <animateMotion dur="2.6s" begin="-0.2s" repeatCount="indefinite"><mpath href="#pl-n6"/></animateMotion>
+      </circle>
+      <circle r="1.6" fill="#334155">
+        <animateMotion dur="2.6s" begin="-0.2s" repeatCount="indefinite"><mpath href="#pl-n6"/></animateMotion>
       </circle>
     </g>
 
-    <!-- 3 Authentic Blender Studio Nodes -->
-    
-    <g>
-      <rect x="38" y="56" width="336" height="198" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
-      <!-- Sleek Authentic Dark-Studio Blender Node Header -->
-      <path d="M 38.5 66 A 9.5 9.5 0 0 1 48 56.5 L 364 56.5 A 9.5 9.5 0 0 1 373.5 66 L 373.5 90 L 38.5 90 Z" fill="#F1F3F7"/>
-      <!-- Subtle 2px Top Accent Cap -->
-      <rect x="48" y="56.5" width="316" height="2" rx="1" fill="#E8540D"/>
-      <line x1="38" y1="90" x2="374" y2="90" stroke="#DDE1E9" stroke-width="1"/>
-      <text x="52" y="77" fill="#0E1014" font-size="11.2" font-weight="800" letter-spacing="0.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">3D &amp; PBR ART</text>
-      <text x="360" y="77" text-anchor="end" fill="#E8540D" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">NODE 01</text>
-      
-      <rect x="52" y="100" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="63" y="113" width="4" height="4" rx="1" fill="#E8540D"/>
-      <text x="74" y="118.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Blender 5.x</text>
-      <text x="350" y="118.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Hard-Surface &amp; UVs</text>
-      <rect x="52" y="136" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="63" y="149" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="74" y="154.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Cycles Baking</text>
-      <text x="350" y="154.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">ORM · Normal · Emissive</text>
-      <rect x="52" y="172" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="63" y="185" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="74" y="190.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Look-Dev</text>
-      <text x="350" y="190.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Shader Nodes &amp; ACES</text>
-      <rect x="52" y="208" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="63" y="221" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="74" y="226.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Motion &amp; Edit</text>
-      <text x="350" y="226.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Turntables &amp; Shorts</text>
-      
-      <circle cx="374" cy="115" r="8" fill="#E8540D" fill-opacity="0.22" class="sock-pulse" style="animation-delay:0.20s"/>
-      <circle cx="374" cy="115" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="374" cy="151" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:0.50s"/>
-      <circle cx="374" cy="151" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="374" cy="187" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:0.80s"/>
-      <circle cx="374" cy="187" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-    </g>
+    <!-- Circular Edge Sockets (rendered cleanly atop noodle terminals) -->
+    <circle cx="373" cy="118" r="8" fill="#E8540D" fill-opacity="0.24" class="pl-sock-pulse" style="animation-delay:0.20s"/>
+    <circle cx="373" cy="118" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="373" cy="155" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:0.50s"/>
+    <circle cx="373" cy="155" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="373" cy="192" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:0.80s"/>
+    <circle cx="373" cy="192" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="437" cy="118" r="8" fill="#E8540D" fill-opacity="0.24" class="pl-sock-pulse" style="animation-delay:0.40s"/>
+    <circle cx="437" cy="118" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="437" cy="155" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:0.70s"/>
+    <circle cx="437" cy="155" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="437" cy="192" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:1.00s"/>
+    <circle cx="437" cy="192" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="763" cy="118" r="8" fill="#E8540D" fill-opacity="0.24" class="pl-sock-pulse" style="animation-delay:0.60s"/>
+    <circle cx="763" cy="118" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="763" cy="155" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:0.90s"/>
+    <circle cx="763" cy="155" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="763" cy="192" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:1.20s"/>
+    <circle cx="763" cy="192" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="827" cy="118" r="8" fill="#E8540D" fill-opacity="0.24" class="pl-sock-pulse" style="animation-delay:0.80s"/>
+    <circle cx="827" cy="118" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="827" cy="155" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:1.10s"/>
+    <circle cx="827" cy="155" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
+    <circle cx="827" cy="192" r="6.6" fill="#64748B" fill-opacity="0.15" class="pl-sock-pulse" style="animation-delay:1.40s"/>
+    <circle cx="827" cy="192" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="1.9"/>
 
+    <!-- Port Micro-Labels (MESH, PBR, GLTF, API) -->
     <g>
-      <rect x="432" y="56" width="336" height="198" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
-      <!-- Sleek Authentic Dark-Studio Blender Node Header -->
-      <path d="M 432.5 66 A 9.5 9.5 0 0 1 442 56.5 L 758 56.5 A 9.5 9.5 0 0 1 767.5 66 L 767.5 90 L 432.5 90 Z" fill="#F1F3F7"/>
-      <!-- Subtle 2px Top Accent Cap -->
-      <rect x="442" y="56.5" width="316" height="2" rx="1" fill="#475569"/>
-      <line x1="432" y1="90" x2="768" y2="90" stroke="#DDE1E9" stroke-width="1"/>
-      <text x="446" y="77" fill="#0E1014" font-size="11.2" font-weight="800" letter-spacing="0.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">REAL-TIME ENGINE</text>
-      <text x="754" y="77" text-anchor="end" fill="#6B7280" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">NODE 02</text>
-      
-      <rect x="446" y="100" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="457" y="113" width="4" height="4" rx="1" fill="#E8540D"/>
-      <text x="468" y="118.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Google Filament</text>
-      <text x="744" y="118.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Vulkan · GLES 3 · ACES</text>
-      <rect x="446" y="136" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="457" y="149" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="468" y="154.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">glTF 2.0 / gltfio</text>
-      <text x="744" y="154.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Instanced PBR Rigs</text>
-      <rect x="446" y="172" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="457" y="185" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="468" y="190.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Three.js &amp; R3F</text>
-      <text x="744" y="190.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">WebGL Shaders &amp; Scenes</text>
-      <rect x="446" y="208" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="457" y="221" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="468" y="226.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Android 120 Hz</text>
-      <text x="744" y="226.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Kotlin · Zero-GC Pools</text>
-      
-      <circle cx="432" cy="115" r="8" fill="#E8540D" fill-opacity="0.22" class="sock-pulse" style="animation-delay:0.40s"/>
-      <circle cx="432" cy="115" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="432" cy="151" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:0.70s"/>
-      <circle cx="432" cy="151" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="432" cy="187" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:1.00s"/>
-      <circle cx="432" cy="187" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="768" cy="115" r="8" fill="#E8540D" fill-opacity="0.22" class="sock-pulse" style="animation-delay:0.60s"/>
-      <circle cx="768" cy="115" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="768" cy="151" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:0.90s"/>
-      <circle cx="768" cy="151" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="768" cy="187" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:1.20s"/>
-      <circle cx="768" cy="187" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="378" y="98.8" width="30" height="11" rx="2.5" fill="#FAFAFB" fill-opacity="0.90"/>
+      <text x="381" y="107" text-anchor="start" fill="#E8540D" font-size="7.6" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">MESH</text>
     </g>
-
     <g>
-      <rect x="826" y="56" width="336" height="198" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
-      <!-- Sleek Authentic Dark-Studio Blender Node Header -->
-      <path d="M 826.5 66 A 9.5 9.5 0 0 1 836 56.5 L 1152 56.5 A 9.5 9.5 0 0 1 1161.5 66 L 1161.5 90 L 826.5 90 Z" fill="#F1F3F7"/>
-      <!-- Subtle 2px Top Accent Cap -->
-      <rect x="836" y="56.5" width="316" height="2" rx="1" fill="#64748B"/>
-      <line x1="826" y1="90" x2="1162" y2="90" stroke="#DDE1E9" stroke-width="1"/>
-      <text x="840" y="77" fill="#0E1014" font-size="11.2" font-weight="800" letter-spacing="0.6" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">FULL-STACK SYSTEMS</text>
-      <text x="1148" y="77" text-anchor="end" fill="#6B7280" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">NODE 03</text>
-      
-      <rect x="840" y="100" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="851" y="113" width="4" height="4" rx="1" fill="#E8540D"/>
-      <text x="862" y="118.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">TypeScript &amp; React</text>
-      <text x="1138" y="118.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">Vite · Tailwind · Motion</text>
-      <rect x="840" y="136" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="851" y="149" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="862" y="154.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Node.js &amp; Express</text>
-      <text x="1138" y="154.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">REST · Socket.IO · Zod</text>
-      <rect x="840" y="172" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="851" y="185" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="862" y="190.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">Java &amp; Python</text>
-      <text x="1138" y="190.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">OOP Systems &amp; Algos</text>
-      <rect x="840" y="208" width="308" height="30" rx="5" fill="#F3F4F6" stroke="#E2E5EC" stroke-width="1"/>
-      <rect x="851" y="221" width="4" height="4" rx="1" fill="#6B7280"/>
-      <text x="862" y="226.8" fill="#0E1014" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">MongoDB &amp; Prisma</text>
-      <text x="1138" y="226.8" text-anchor="end" fill="#4B5563" font-size="9.6" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">SQL · JWT Auth Flows</text>
-      
-      <circle cx="826" cy="115" r="8" fill="#E8540D" fill-opacity="0.22" class="sock-pulse" style="animation-delay:0.80s"/>
-      <circle cx="826" cy="115" r="4.6" fill="#E8540D" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="826" cy="151" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:1.10s"/>
-      <circle cx="826" cy="151" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
-      <circle cx="826" cy="187" r="6.8" fill="#64748B" fill-opacity="0.14" class="sock-pulse" style="animation-delay:1.40s"/>
-      <circle cx="826" cy="187" r="4.6" fill="#64748B" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="408" y="162.8" width="24" height="11" rx="2.5" fill="#FAFAFB" fill-opacity="0.90"/>
+      <text x="429" y="171" text-anchor="end" fill="#646C7A" font-size="7.6" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">PBR</text>
     </g>
-
-    <path d="M10 17V10H17M1183 10H1190V17M10 259V266H17M1183 266H1190V259" fill="none" stroke="#B8C0CE" stroke-width="1" stroke-linecap="square"/>
+    <g>
+      <rect x="768" y="98.8" width="30" height="11" rx="2.5" fill="#FAFAFB" fill-opacity="0.90"/>
+      <text x="771" y="107" text-anchor="start" fill="#E8540D" font-size="7.6" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">GLTF</text>
+    </g>
+    <g>
+      <rect x="798" y="162.8" width="24" height="11" rx="2.5" fill="#FAFAFB" fill-opacity="0.90"/>
+      <text x="819" y="171" text-anchor="end" fill="#646C7A" font-size="7.6" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">API</text>
+    </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="1199" height="275" rx="14" fill="none" stroke="#DDE1E9" stroke-width="1"/>
+  <g id="pipeline-frame">
+    <line x1="14" y1="1.5" x2="1186" y2="1.5" stroke="rgba(255,255,255,0.92)" stroke-width="1" stroke-linecap="round"/>
+    <path d="M9 16V9H16M1184 9H1191V16M9 268V275H16M1184 275H1191V268" fill="none" stroke="#B8C0CE" stroke-width="1" stroke-linecap="square"/>
+    <rect x="0.5" y="0.5" width="1199" height="283" rx="14" fill="none" stroke="#DDE1E9" stroke-width="1"/>
+  </g>
 </svg>
