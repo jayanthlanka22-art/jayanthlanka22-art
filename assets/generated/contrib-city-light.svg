@@ -49,7 +49,7 @@
     <g>
       <rect x="0" y="0" width="1200" height="40" fill="rgba(14,16,20,0.015)"/>
       <text x="28" y="24" fill="#4B5563" font-size="10" font-weight="700" letter-spacing="1.5" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace"><tspan fill="#E8540D">02</tspan> // CONTRIBUTION TOPOLOGY</text>
-      <text x="1172" y="24" text-anchor="end" fill="#6B7280" font-size="10" font-weight="600" letter-spacing="1.0" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace">SYNCED 2026-12-31 13:50 UTC</text>
+      <text x="1172" y="24" text-anchor="end" fill="#6B7280" font-size="10" font-weight="600" letter-spacing="1.0" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace">SYNCED 2026-12-31 19:20 UTC</text>
       <line x1="1" y1="40" x2="1199" y2="40" stroke="#E2E5EC" stroke-width="1"/>
     </g>
     
