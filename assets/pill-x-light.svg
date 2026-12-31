@@ -4,8 +4,13 @@
       <stop offset="0%" stop-color="#7C3AED"/>
       <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
+    <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="rgba(15,23,42,0.15)"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.35"/>
+    </linearGradient>
   </defs>
-  <rect x="1" y="1" width="152" height="38" rx="20" fill="#FFFFFF" stroke="rgba(15,23,42,0.15)" stroke-width="1.2"/>
+  <rect x="1" y="1" width="152" height="38" rx="19" fill="#FFFFFF" stroke="url(#b)" stroke-width="1.25"/>
   <circle cx="21" cy="20" r="12" fill="url(#g)"/>
   <g transform="translate(13, 12) scale(0.67)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M4 4l16 16M20 4L4 20"/>

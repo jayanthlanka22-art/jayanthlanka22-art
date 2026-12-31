@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 268" width="100%" role="img" aria-label="Live Holo-Telemetry, Language Spectrum and Recent Repositories for jayanthlanka22-art">
+  <defs>
+    <clipPath id="tel-clip">
+      <rect x="1" y="1" width="1198" height="266" rx="18"/>
+    </clipPath>
+    <linearGradient id="tel-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="52%" stop-color="#F0ECFF"/>
+      <stop offset="100%" stop-color="#EAF5FF"/>
+    </linearGradient>
+    <linearGradient id="tel-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.78"/>
+    </linearGradient>
+    <radialGradient id="tel-orb-l" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tel-orb-r" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tel-bar-ember" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A18"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="tel-bar-violet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="tel-bar-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="tel-bar-gold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes spinHalo {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.30; }
+    }
+    @keyframes donutBreath {
+      0%, 100% { opacity: 0.94; }
+      50% { opacity: 1; }
+    }
+    .halo-spin { transform-origin: 112px 158px; animation: spinHalo 34s linear infinite; }
+    .live-pulse { animation: livePulse 2.3s ease-in-out infinite; }
+    .donut-breath { animation: donutBreath 4s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#tel-clip)">
+    <rect x="0" y="0" width="1200" height="268" fill="url(#tel-bg)"/>
+    <circle cx="155" cy="155" r="195" fill="url(#tel-orb-l)"/>
+    <circle cx="1010" cy="145" r="205" fill="url(#tel-orb-r)"/>
+
+    <!-- Header Bar -->
+    <g>
+      <circle cx="34" cy="24" r="4" fill="#EA580C" class="live-pulse"/>
+      <text x="47" y="28" fill="#0F172A" font-size="11.4" font-weight="800" letter-spacing="1.2" font-family="ui-monospace, Consolas, monospace">LIVE HOLO-TELEMETRY<tspan fill="#475569" font-weight="600"> // LANGUAGE SPECTRUM &amp; MISSION LOG</tspan></text>
+
+      <rect x="942" y="12" width="230" height="24" rx="12" fill="rgba(255,255,255,0.88)" stroke="rgba(15,23,42,0.12)" stroke-width="1"/>
+      <circle cx="957" cy="24" r="3.4" fill="#0284C7" class="live-pulse"/>
+      <text x="968" y="27.5" fill="#334155" font-size="9.4" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">GRAPHQL · 2026-12-31 09:36</text>
+      <line x1="28" y1="43" x2="1172" y2="43" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+    </g>
+
+    <!-- Panel 1: Language Spectrum -->
+    <g>
+      <rect x="28" y="54" width="392" height="198" rx="13" fill="rgba(255,255,255,0.82)" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <text x="44" y="75" fill="#475569" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">LANGUAGE SPECTRUM</text>
+      <text x="404" y="75" text-anchor="end" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">806.9 KB INDEXED</text>
+
+      <!-- Animated Multi-Ring Holo Donut -->
+      <circle cx="112" cy="158" r="61" fill="none" stroke="rgba(124,58,237,0.36)" stroke-width="1.15" stroke-dasharray="12 6 3 6" class="halo-spin"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="rgba(15,23,42,0.08)" stroke-width="11.5"/>
+      <g class="donut-breath">
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#0284C7" stroke-width="11.5" stroke-dasharray="185.19 122.69" stroke-dashoffset="0.00" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#D97706" stroke-width="11.5" stroke-dasharray="77.77 230.11" stroke-dashoffset="-187.79" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#CA8A04" stroke-width="11.5" stroke-dasharray="21.41 286.46" stroke-dashoffset="-268.16" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#7C3AED" stroke-width="11.5" stroke-dasharray="6.31 301.57" stroke-dashoffset="-292.17" transform="rotate(-90 112 158)"/>
+      <circle cx="112" cy="158" r="49" fill="none" stroke="#E11D48" stroke-width="11.5" stroke-dasharray="4.20 303.68" stroke-dashoffset="-301.08" transform="rotate(-90 112 158)"/>
+      </g>
+      <circle cx="112" cy="158" r="34" fill="#FFFFFF" fill-opacity="0.75"/>
+      <g><line x1="148.0" y1="158.0" x2="152.0" y2="158.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="146.8" y1="167.3" x2="148.9" y2="167.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="143.2" y1="176.0" x2="145.1" y2="177.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="137.5" y1="183.5" x2="140.3" y2="186.3" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="130.0" y1="189.2" x2="131.1" y2="191.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="121.3" y1="192.8" x2="121.9" y2="194.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="112.0" y1="194.0" x2="112.0" y2="198.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="102.7" y1="192.8" x2="102.1" y2="194.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="94.0" y1="189.2" x2="92.9" y2="191.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="86.5" y1="183.5" x2="83.7" y2="186.3" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="80.8" y1="176.0" x2="78.9" y2="177.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="77.2" y1="167.3" x2="75.1" y2="167.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="76.0" y1="158.0" x2="72.0" y2="158.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="77.2" y1="148.7" x2="75.1" y2="148.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="80.8" y1="140.0" x2="78.9" y2="138.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="86.5" y1="132.5" x2="83.7" y2="129.7" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="94.0" y1="126.8" x2="92.9" y2="124.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="102.7" y1="123.2" x2="102.1" y2="121.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="112.0" y1="122.0" x2="112.0" y2="118.0" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="121.3" y1="123.2" x2="121.9" y2="121.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="130.0" y1="126.8" x2="131.1" y2="124.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="137.5" y1="132.5" x2="140.3" y2="129.7" stroke="rgba(71,85,105,0.32)" stroke-width="1.1"/><line x1="143.2" y1="140.0" x2="145.1" y2="138.9" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/><line x1="146.8" y1="148.7" x2="148.9" y2="148.1" stroke="rgba(71,85,105,0.32)" stroke-width="0.7"/></g>
+      <text x="112" y="160" text-anchor="middle" fill="#0F172A" font-size="16.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">63.7%</text>
+      <text x="112" y="174" text-anchor="middle" fill="#0284C7" font-size="8.0" font-weight="800" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">TYPESCRIPT</text>
+
+      <!-- Top 5 Languages Breakdown -->
+      
+      <g>
+        <circle cx="196" cy="92.5" r="3.8" fill="#0284C7"/>
+        <text x="207" y="96" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">TypeScript</text>
+        <text x="402" y="96" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">63.7%</text>
+        <rect x="196" y="102.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
+        <rect x="196" y="102.5" width="131.3" height="3.6" rx="1.8" fill="#0284C7"/>
+      </g>
+      <g>
+        <circle cx="196" cy="122.5" r="3.8" fill="#D97706"/>
+        <text x="207" y="126" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Java</text>
+        <text x="402" y="126" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">26.4%</text>
+        <rect x="196" y="132.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
+        <rect x="196" y="132.5" width="54.3" height="3.6" rx="1.8" fill="#D97706"/>
+      </g>
+      <g>
+        <circle cx="196" cy="152.5" r="3.8" fill="#CA8A04"/>
+        <text x="207" y="156" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">JavaScript</text>
+        <text x="402" y="156" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">7.3%</text>
+        <rect x="196" y="162.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
+        <rect x="196" y="162.5" width="14.9" height="3.6" rx="1.8" fill="#CA8A04"/>
+      </g>
+      <g>
+        <circle cx="196" cy="182.5" r="3.8" fill="#7C3AED"/>
+        <text x="207" y="186" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">CSS</text>
+        <text x="402" y="186" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">2.1%</text>
+        <rect x="196" y="192.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
+        <rect x="196" y="192.5" width="6.5" height="3.6" rx="1.8" fill="#7C3AED"/>
+      </g>
+      <g>
+        <circle cx="196" cy="212.5" r="3.8" fill="#E11D48"/>
+        <text x="207" y="216" fill="#0F172A" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">HTML</text>
+        <text x="402" y="216" text-anchor="end" fill="#334155" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">0.5%</text>
+        <rect x="196" y="222.5" width="206" height="3.6" rx="1.8" fill="rgba(15,23,42,0.08)"/>
+        <rect x="196" y="222.5" width="6.5" height="3.6" rx="1.8" fill="#E11D48"/>
+      </g>
+    </g>
+
+    <!-- Panel 2: Engineering Vitals -->
+    <g>
+      <rect x="436" y="54" width="340" height="198" rx="13" fill="rgba(255,255,255,0.82)" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <text x="452" y="75" fill="#475569" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">ENGINEERING VITALS</text>
+      <text x="760" y="75" text-anchor="end" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">52W LIVE</text>
+      
+      <g>
+        <text x="452" y="98" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">YEARLY CONTRIBUTIONS</text>
+        <text x="760" y="98" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">97<tspan fill="#475569" font-size="9.2" font-weight="600"> · 85 COMMITS</tspan></text>
+        <rect x="452" y="106" width="308" height="7.5" rx="3.75" fill="rgba(15,23,42,0.08)"/>
+        <rect x="452" y="106" width="216.2" height="7.5" rx="3.75" fill="url(#tel-bar-ember)"/>
+        <circle cx="665.2" cy="109.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
+      </g>
+      <g>
+        <text x="452" y="136" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">PUBLIC REPOSITORIES</text>
+        <text x="760" y="136" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">11<tspan fill="#475569" font-size="9.2" font-weight="600"> · 7 LANGUAGES</tspan></text>
+        <rect x="452" y="144" width="308" height="7.5" rx="3.75" fill="rgba(15,23,42,0.08)"/>
+        <rect x="452" y="144" width="211.8" height="7.5" rx="3.75" fill="url(#tel-bar-violet)"/>
+        <circle cx="660.8" cy="147.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
+      </g>
+      <g>
+        <text x="452" y="174" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">ACTIVE BUILD DAYS</text>
+        <text x="760" y="174" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">31 DAYS<tspan fill="#475569" font-size="9.2" font-weight="600"> · AVG 3.1/DAY</tspan></text>
+        <rect x="452" y="182" width="308" height="7.5" rx="3.75" fill="rgba(15,23,42,0.08)"/>
+        <rect x="452" y="182" width="161.5" height="7.5" rx="3.75" fill="url(#tel-bar-cyan)"/>
+        <circle cx="610.5" cy="185.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
+      </g>
+      <g>
+        <text x="452" y="212" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">PEAK DAILY OUTPUT</text>
+        <text x="760" y="212" text-anchor="end" fill="#0F172A" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">17 MAX<tspan fill="#475569" font-size="9.2" font-weight="600"> · 4D STREAK</tspan></text>
+        <rect x="452" y="220" width="308" height="7.5" rx="3.75" fill="rgba(15,23,42,0.08)"/>
+        <rect x="452" y="220" width="261.8" height="7.5" rx="3.75" fill="url(#tel-bar-gold)"/>
+        <circle cx="710.8" cy="223.75" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
+      </g>
+    </g>
+
+    <!-- Panel 3: Live Mission Log -->
+    <g>
+      <rect x="792" y="54" width="380" height="198" rx="13" fill="rgba(255,255,255,0.82)" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+      <text x="808" y="75" fill="#475569" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">LIVE MISSION LOG</text>
+      <text x="1156" y="75" text-anchor="end" fill="#475569" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">RECENT PUBLIC REPOS</text>
+      
+      <g transform="translate(808, 89)">
+        <rect x="0" y="0" width="348" height="31" rx="8.5" fill="rgba(15,23,42,0.032)" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
+        <circle cx="15" cy="15.5" r="4" fill="#6D28D9" class="live-pulse"/>
+        <text x="27" y="19.5" fill="#0F172A" font-size="11.6" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">java-projects-easy-to-h…</text>
+        <text x="272" y="19" text-anchor="end" fill="#6D28D9" font-size="9.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">Docs</text>
+        <rect x="280" y="6.5" width="60" height="18" rx="9" fill="rgba(15,23,42,0.055)"/>
+        <text x="310" y="18.6" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700" letter-spacing="0.4" font-family="ui-monospace, Consolas, monospace">TODAY</text>
+      </g>
+      <g transform="translate(808, 127)">
+        <rect x="0" y="0" width="348" height="31" rx="8.5" fill="rgba(15,23,42,0.032)" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
+        <circle cx="15" cy="15.5" r="4" fill="#6D28D9"/>
+        <text x="27" y="19.5" fill="#0F172A" font-size="11.6" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">project-no-000</text>
+        <text x="272" y="19" text-anchor="end" fill="#6D28D9" font-size="9.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">Docs</text>
+        <rect x="280" y="6.5" width="60" height="18" rx="9" fill="rgba(15,23,42,0.055)"/>
+        <text x="310" y="18.6" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700" letter-spacing="0.4" font-family="ui-monospace, Consolas, monospace">TODAY</text>
+      </g>
+      <g transform="translate(808, 165)">
+        <rect x="0" y="0" width="348" height="31" rx="8.5" fill="rgba(15,23,42,0.032)" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
+        <circle cx="15" cy="15.5" r="4" fill="#D97706"/>
+        <text x="27" y="19.5" fill="#0F172A" font-size="11.6" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Student_Grade_Tracker</text>
+        <text x="272" y="19" text-anchor="end" fill="#D97706" font-size="9.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">Java</text>
+        <rect x="280" y="6.5" width="60" height="18" rx="9" fill="rgba(15,23,42,0.055)"/>
+        <text x="310" y="18.6" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700" letter-spacing="0.4" font-family="ui-monospace, Consolas, monospace">TODAY</text>
+      </g>
+      <g transform="translate(808, 203)">
+        <rect x="0" y="0" width="348" height="31" rx="8.5" fill="rgba(15,23,42,0.032)" stroke="rgba(15,23,42,0.08)" stroke-width="1"/>
+        <circle cx="15" cy="15.5" r="4" fill="#D97706"/>
+        <text x="27" y="19.5" fill="#0F172A" font-size="11.6" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">codealpha_tasks</text>
+        <text x="272" y="19" text-anchor="end" fill="#D97706" font-size="9.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">Java</text>
+        <rect x="280" y="6.5" width="60" height="18" rx="9" fill="rgba(15,23,42,0.055)"/>
+        <text x="310" y="18.6" text-anchor="middle" fill="#475569" font-size="8.4" font-weight="700" letter-spacing="0.4" font-family="ui-monospace, Consolas, monospace">TODAY</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="266" rx="18" fill="none" stroke="url(#tel-border)" stroke-width="1.5"/>
+</svg>

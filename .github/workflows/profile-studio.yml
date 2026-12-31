@@ -1,0 +1,61 @@
+name: Profile Studio Live Sync
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/generate_live_svgs.mjs'
+      - '.github/workflows/profile-studio.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-studio-live-sync
+  cancel-in-progress: false
+
+jobs:
+  update-live-visuals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate live 3D contribution skyline & telemetry SVGs
+        run: node scripts/generate_live_svgs.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: jayanthlanka22-art
+
+      - name: Generate animated neon contribution snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: jayanthlanka22-art
+          outputs: |
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#FF7A18&color_dots=#161b22,#4c1d95,#9333ea,#ec4899,#22d3ee
+            assets/generated/snake-light.svg?palette=github-light&color_snake=#EA580C&color_dots=#ebedf0,#ddd6fe,#a855f7,#ec4899,#0284c7
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit & push updated live assets
+        run: |
+          git add assets/generated/
+          if git diff --cached --quiet; then
+            echo "No changes in assets/generated/ — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(studio): refresh live 3D skyline, telemetry & snake [skip ci]"
+          git push
