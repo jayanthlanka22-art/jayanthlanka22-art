@@ -32,19 +32,19 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate live 3D contribution skyline & telemetry SVGs
+      - name: Generate live 3D contribution topology & telemetry SVGs
         run: node scripts/generate_live_svgs.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: jayanthlanka22-art
 
-      - name: Generate animated neon contribution snake SVGs
+      - name: Generate obsidian & molten tungsten contribution snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: jayanthlanka22-art
           outputs: |
-            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#FF7A18&color_dots=#161b22,#4c1d95,#9333ea,#ec4899,#22d3ee
-            assets/generated/snake-light.svg?palette=github-light&color_snake=#EA580C&color_dots=#ebedf0,#ddd6fe,#a855f7,#ec4899,#0284c7
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#FF6A1A&color_dots=#161920,#3D2417,#7C3414,#C24914,#FF6A1A
+            assets/generated/snake-light.svg?palette=github-light&color_snake=#E8540D&color_dots=#ECEEF2,#FAD9C5,#F4A476,#EA6A2A,#E8540D
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -57,5 +57,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore(studio): refresh live 3D skyline, telemetry & snake [skip ci]"
+          git commit -m "chore(studio): refresh live 3D topology, telemetry & snake [skip ci]"
           git push

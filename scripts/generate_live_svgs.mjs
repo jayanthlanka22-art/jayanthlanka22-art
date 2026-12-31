@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 /**
  * Live 3D Data Visualization & Telemetry SVG Generator
+ * Design System: Obsidian & Molten Tungsten Studio (Dark) / Swiss Studio Paper (Light)
  * Repository: jayanthlanka22-art/jayanthlanka22-art
  *
- * Zero external npm dependencies (uses built-in Node 20+/26 fetch + fs + child_process).
+ * Zero external npm dependencies (built-in Node 20+/22+ fetch + fs + child_process).
  * Auth resolution:
  *   1. GitHub Actions / CI: uses process.env.GITHUB_TOKEN (or GH_TOKEN) via GraphQL + REST fetch.
  *   2. Local execution: falls back cleanly to GitHub CLI (`gh.cmd` / `gh`) via stdin JSON.
  * Never logs or exposes any auth token.
  *
  * Outputs in assets/generated/:
- *   - contrib-city-dark.svg & contrib-city-light.svg (1200 x 370)
- *   - telemetry-dark.svg & telemetry-light.svg       (1200 x 268)
- *   - snake-dark.svg & snake-light.svg               (1200 x 172, seeded only if absent;
- *                                                     overwritten by Platane/snk in Actions)
+ *   - contrib-city-dark.svg & contrib-city-light.svg (1200 x 368)
+ *   - telemetry-dark.svg & telemetry-light.svg       (1200 x 264)
+ *   - snake-dark.svg & snake-light.svg               (1200 x 172, seeded only if absent or --force-snake;
+ *                                                     overwritten by Platane/snk in GitHub Actions)
  */
 
 import fs from 'node:fs';
@@ -26,6 +27,9 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
 const OUT_DIR = path.join(REPO_ROOT, 'assets', 'generated');
 const USERNAME = process.env.GITHUB_USERNAME || 'jayanthlanka22-art';
+
+const FONT_MONO = "ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace";
+const FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif";
 
 const GRAPHQL_QUERY = `
 query($login: String!) {
@@ -87,7 +91,126 @@ query($login: String!) {
 `;
 
 // ---------------------------------------------------------------------------
-// Utility Helpers & Strict XML Escaping / Validation
+// Unified Obsidian & Molten Tungsten Studio Design System Tokens
+// ---------------------------------------------------------------------------
+
+const STUDIO_TOKENS = {
+  dark: {
+    chassisBg: '#0B0C0E',
+    vignetteSpot: '#13161D',
+    vignetteOp: '0.94',
+    headerTint: 'rgba(255,255,255,0.015)',
+    headerRule: '#23262F',
+    surface: '#111318',
+    subRow: '#161921',
+    border: '#23262F',
+    fiducial: '#3F4554',
+    inkPrimary: '#F4F5F7',
+    inkSecondary: '#A1A7B3',
+    inkMuted: '#6B7280',
+    accent: '#FF6A1A',
+    accentBright: '#FFE4C4',
+    accentSoft: 'rgba(255,106,26,0.12)',
+    accentBorder: 'rgba(255,106,26,0.36)',
+    accentStrongBorder: 'rgba(255,106,26,0.54)',
+    titanium: '#CBD5E1',
+    gunmetal: '#3A4150',
+    trackBg: '#181B23',
+    trackTick: 'rgba(255,255,255,0.09)',
+    plinthTop: '#0F1116',
+    plinthLeft: '#090B0E',
+    plinthRight: '#060709',
+    plinthEdge: '#23262F',
+    plinthRim: '#3F4554',
+    plinthGrid: 'rgba(203,213,225,0.055)',
+    windowLine: 'rgba(255,232,212,0.36)',
+    needleGlowOp: '0.32',
+    needleMidStop: '#FF6A1A',
+    needleCoreBase: '#FFE4C4',
+    tiers: [
+      { top: '#161920', left: '#11141A', right: '#0B0D11', edge: 'rgba(255,255,255,0.055)' }, // 0: obsidian plinth
+      { top: '#353C4C', left: '#2B313E', right: '#1D222C', edge: 'rgba(203,213,225,0.22)' },  // 1: brushed gunmetal
+      { top: '#7E4A2F', left: '#5C3522', right: '#3D2215', edge: 'rgba(255,176,128,0.30)' },  // 2: anodized bronze-slate
+      { top: '#DF5B1E', left: '#C84B14', right: '#8A300A', edge: 'rgba(255,208,168,0.46)' },  // 3: glowing burnt amber
+      { top: '#FF8640', left: '#FF6A1A', right: '#B84208', edge: 'rgba(255,232,204,0.72)' },  // 4: molten tungsten
+      { top: '#FFE4C4', left: '#FF6A1A', right: '#C4470A', edge: 'rgba(255,250,242,0.95)' },  // 5: incandescent peak cap
+    ],
+    langSpectrum: ['#FF6A1A', '#CBD5E1', '#B86A3C', '#64748B', '#3F4554'],
+    vitalTungstenFrom: '#7C3414',
+    vitalTungstenTo: '#FF6A1A',
+    vitalTungstenCap: '#FFE4C4',
+    vitalMetalFrom: '#3A4150',
+    vitalMetalTo: '#CBD5E1',
+    vitalMetalCap: '#FF6A1A',
+    donutRingBg: '#161921',
+    donutCompass: '#3F4554',
+    donutTick: '#3A4150',
+    donutCore: '#0B0C0E',
+    snakeDots: ['#161920', '#3D2417', '#7C3414', '#C24914', '#FF6A1A'],
+    snakeBody: '#FF6A1A',
+    snakeHead: '#FFE4C4',
+    snakeHeadStroke: '#FF6A1A',
+  },
+  light: {
+    chassisBg: '#FAFAFB',
+    vignetteSpot: '#F2F4F7',
+    vignetteOp: '0.78',
+    headerTint: 'rgba(14,16,20,0.015)',
+    headerRule: '#E2E5EC',
+    surface: '#FFFFFF',
+    subRow: '#F3F4F6',
+    border: '#DDE1E9',
+    fiducial: '#B8C0CE',
+    inkPrimary: '#0E1014',
+    inkSecondary: '#4B5563',
+    inkMuted: '#6B7280',
+    accent: '#E8540D',
+    accentBright: '#FFF2E8',
+    accentSoft: 'rgba(232,84,13,0.08)',
+    accentBorder: 'rgba(232,84,13,0.32)',
+    accentStrongBorder: 'rgba(232,84,13,0.48)',
+    titanium: '#334155',
+    gunmetal: '#94A3B8',
+    trackBg: '#EAECEF',
+    trackTick: 'rgba(14,16,20,0.09)',
+    plinthTop: '#EFF1F5',
+    plinthLeft: '#E1E5ED',
+    plinthRight: '#D2D7E2',
+    plinthEdge: '#C6CDD9',
+    plinthRim: '#94A3B8',
+    plinthGrid: 'rgba(14,16,20,0.065)',
+    windowLine: 'rgba(255,255,255,0.52)',
+    needleGlowOp: '0.24',
+    needleMidStop: '#E8540D',
+    needleCoreBase: '#E8540D',
+    tiers: [
+      { top: '#ECEEF2', left: '#E0E3EA', right: '#D3D7E0', edge: 'rgba(255,255,255,0.88)' }, // 0: pale architectural stone
+      { top: '#CBD2DC', left: '#B3BCC9', right: '#97A3B5', edge: 'rgba(255,255,255,0.75)' }, // 1: cool graphite
+      { top: '#F3B28F', left: '#E09167', right: '#C27147', edge: 'rgba(255,244,236,0.78)' }, // 2: warm terracotta
+      { top: '#F27D42', left: '#EA6A2A', right: '#BD4B14', edge: 'rgba(255,242,232,0.84)' }, // 3: studio vermilion
+      { top: '#EB5B14', left: '#D94608', right: '#9E3004', edge: 'rgba(255,244,235,0.92)' }, // 4: deep molten amber
+      { top: '#FFF2E8', left: '#D94608', right: '#9E2E03', edge: '#C23B04' },                  // 5: high-contrast ember cap
+    ],
+    langSpectrum: ['#E8540D', '#334155', '#B86A3C', '#64748B', '#94A3B8'],
+    vitalTungstenFrom: '#F3B28F',
+    vitalTungstenTo: '#E8540D',
+    vitalTungstenCap: '#B83A04',
+    vitalMetalFrom: '#CBD5E1',
+    vitalMetalTo: '#334155',
+    vitalMetalCap: '#E8540D',
+    donutRingBg: '#ECEEF2',
+    donutCompass: '#CBD5E1',
+    donutTick: '#CBD5E1',
+    donutCore: '#FAFAFB',
+    snakeDots: ['#ECEEF2', '#FAD9C5', '#F4A476', '#EA6A2A', '#E8540D'],
+    snakeBody: '#E8540D',
+    snakeHead: '#FFF2E8',
+    snakeHeadStroke: '#C23B04',
+  },
+};
+
+// ---------------------------------------------------------------------------
+// Utility Helpers & Strict XML Escaping / Safety Validation
 // ---------------------------------------------------------------------------
 
 function escXml(value) {
@@ -155,7 +278,8 @@ function truncateText(text, maxLen) {
 
 /**
  * Built-in strict XML & GitHub SVG safety validation.
- * Rejects <script>, <foreignObject>, unescaped &, unbalanced tags, or external http links.
+ * Rejects <script>, <foreignObject>, external URLs, unescaped &, unbalanced tags,
+ * emojis, or linearGradient missing userSpaceOnUse.
  */
 function validateSvgXml(svg, label) {
   const errors = [];
@@ -170,6 +294,16 @@ function validateSvgXml(svg, label) {
   }
   if (/@import\s+url|https?:\/\/(?!www\.w3\.org\/2000\/svg)/i.test(svg)) {
     errors.push('Forbidden external URL reference detected');
+  }
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(svg)) {
+    errors.push('Forbidden emoji/pictograph detected');
+  }
+  // Enforce gradientUnits="userSpaceOnUse" on all linearGradient definitions
+  const linGrads = svg.match(/<linearGradient\b[^>]*>/g) || [];
+  for (const g of linGrads) {
+    if (!/gradientUnits="userSpaceOnUse"/.test(g)) {
+      errors.push(`linearGradient missing gradientUnits="userSpaceOnUse": ${g}`);
+    }
   }
   // Check for bare unescaped ampersands
   const bareAmp = svg.match(/&(?!amp;|lt;|gt;|quot;|apos;|#[0-9]+;|#x[0-9a-fA-F]+;)/g);
@@ -201,6 +335,30 @@ function validateSvgXml(svg, label) {
   if (errors.length > 0) {
     throw new Error(`XML validation failed for ${label}:\n  - ${errors.join('\n  - ')}`);
   }
+}
+
+function buildCornerFiducials(W, H, strokeColor) {
+  const o = 10;
+  const l = 7;
+  return `
+    <!-- Architectural Corner Drafting Fiducials (7px) -->
+    <g fill="none" stroke="${strokeColor}" stroke-width="1" stroke-linecap="square">
+      <path d="M ${o} ${o + l} L ${o} ${o} L ${o + l} ${o}"/>
+      <path d="M ${W - o - l} ${o} L ${W - o} ${o} L ${W - o} ${o + l}"/>
+      <path d="M ${o} ${H - o - l} L ${o} ${H - o} L ${o + l} ${H - o}"/>
+      <path d="M ${W - o - l} ${H - o} L ${W - o} ${H - o} L ${W - o} ${H - o - l}"/>
+    </g>`;
+}
+
+function buildUnifiedHeader(W, T, sectionNum, sectionTitle, rightText) {
+  return `
+    <!-- Unified Studio Header Bar (40px) -->
+    <g>
+      <rect x="0" y="0" width="${W}" height="40" fill="${T.headerTint}"/>
+      <text x="28" y="24" fill="${T.inkSecondary}" font-size="10" font-weight="700" letter-spacing="1.5" font-family="${FONT_MONO}"><tspan fill="${T.accent}">${escXml(sectionNum)}</tspan> // ${escXml(sectionTitle)}</text>
+      <text x="${W - 28}" y="24" text-anchor="end" fill="${T.inkMuted}" font-size="10" font-weight="600" letter-spacing="1.0" font-family="${FONT_MONO}">${escXml(rightText)}</text>
+      <line x1="1" y1="40" x2="${W - 1}" y2="40" stroke="${T.headerRule}" stroke-width="1"/>
+    </g>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -260,7 +418,6 @@ async function fetchGitHubLiveData(login) {
     }
     gqlData = gqlJson.data?.user;
 
-    // Cross-check public repositories via REST endpoint as well
     try {
       const restResp = await fetch(
         `https://api.github.com/users/${encodeURIComponent(login)}/repos?per_page=100&type=owner&sort=pushed`,
@@ -389,7 +546,6 @@ function computeAnalytics(user, restRepos, nowDate) {
         langMap.set(name, {
           name,
           bytes: size,
-          color: edge.node?.color || '#A855F7',
         });
       }
     }
@@ -404,11 +560,10 @@ function computeAnalytics(user, restRepos, nowDate) {
 
   const topLanguages = languagesSorted.slice(0, 5);
 
-  // Public non-fork repos count (prefer GraphQL totalCount, fall back to REST non-forks)
   const nonForkRestCount = restRepos.filter((r) => !r.fork && !r.private).length;
   const publicRepoCount = Math.max(Number(user.repositories?.totalCount || 0), nonForkRestCount);
 
-  // Top 4 most recently pushed public project repos (exclude profile meta-repo unless < 4)
+  // Top 4 most recently pushed public project repos (filter out profile meta-repo unless < 4)
   const sortedRepos = [...gqlRepos].sort(
     (a, b) => new Date(b.pushedAt || 0).getTime() - new Date(a.pushedAt || 0).getTime()
   );
@@ -422,8 +577,7 @@ function computeAnalytics(user, restRepos, nowDate) {
       pushedAt: r.pushedAt,
       pushedLabel: formatRelativePush(r.pushedAt, nowDate),
       stars: Number(r.stargazerCount || 0),
-      langName: r.primaryLanguage?.name || 'Docs',
-      langColor: r.primaryLanguage?.color || '#A855F7',
+      langName: r.primaryLanguage?.name || 'Markdown',
     }));
 
   return {
@@ -451,36 +605,9 @@ function computeAnalytics(user, restRepos, nowDate) {
   };
 }
 
-// ---------------------------------------------------------------------------
-// Palette & Language Accent Calibration (High Contrast in Dark & Light)
-// ---------------------------------------------------------------------------
-
-function calibrateLangColor(name, rawColor, mode) {
-  const key = (name || '').toLowerCase();
-  if (mode === 'dark') {
-    if (key === 'typescript') return '#38BDF8';
-    if (key === 'java') return '#F59E0B';
-    if (key === 'javascript') return '#FACC15';
-    if (key === 'css') return '#C084FC';
-    if (key === 'html') return '#FB7185';
-    if (key === 'kotlin') return '#A855F7';
-    if (key === 'python') return '#60A5FA';
-    if (key === 'docs') return '#A78BFA';
-    return rawColor || '#A855F7';
-  }
-  if (key === 'typescript') return '#0284C7';
-  if (key === 'java') return '#D97706';
-  if (key === 'javascript') return '#CA8A04';
-  if (key === 'css') return '#7C3AED';
-  if (key === 'html') return '#E11D48';
-  if (key === 'kotlin') return '#7E22CE';
-  if (key === 'python') return '#2563EB';
-  if (key === 'docs') return '#6D28D9';
-  return rawColor || '#7C3AED';
-}
-
-function getContributionTier(count, peakCount) {
+function getContributionTier(count, peakCount, allowPeakCap = false) {
   if (count <= 0) return 0;
+  if (allowPeakCap && peakCount >= 4 && count === peakCount) return 5;
   const peak = Math.max(peakCount, 10);
   if (count >= Math.max(10, Math.ceil(peak * 0.68))) return 4;
   if (count >= Math.max(5, Math.ceil(peak * 0.36))) return 3;
@@ -488,105 +615,26 @@ function getContributionTier(count, peakCount) {
   return 1;
 }
 
-const CITY_PALETTES = {
-  dark: {
-    bgStops: ['#080811', '#120B24', '#081322'],
-    borderStops: ['#FF6B35', '#A855F7', '#22D3EE'],
-    orbEmber: ['#FF5E3A', 0.24],
-    orbViolet: ['#8B5CF6', 0.24],
-    orbCyan: ['#06B6D4', 0.20],
-    divider: 'rgba(148,163,184,0.14)',
-    textPrimary: '#F8FAFC',
-    textSecondary: '#CBD5E1',
-    textMuted: '#94A3B8',
-    pillBg: 'rgba(255,255,255,0.055)',
-    pillStroke: 'rgba(255,255,255,0.13)',
-    cardBg: 'rgba(15,17,34,0.78)',
-    cardStroke: 'rgba(255,255,255,0.11)',
-    plinthTop: '#101225',
-    plinthLeft: '#0B0D1C',
-    plinthRight: '#070812',
-    plinthGrid: 'rgba(167,139,250,0.13)',
-    plinthEdge: 'rgba(139,92,246,0.42)',
-    monthText: '#818CF8',
-    beaconCore: '#A5F3FC',
-    beaconGlow: '#22D3EE',
-    calloutBg: 'rgba(10,12,26,0.92)',
-    calloutStroke: '#22D3EE',
-    calloutText: '#ECFEFF',
-    liveDot: '#22D3EE',
-    syncDot: '#34D399',
-    starColor: '#C4B5FD',
-    tiers: [
-      { top: '#1A1E36', left: '#12152A', right: '#0B0D1B', edge: 'rgba(148,163,184,0.14)' }, // 0
-      { top: '#B488FF', left: '#7C3AED', right: '#4C1D95', edge: 'rgba(221,214,254,0.45)' }, // 1
-      { top: '#F472B6', left: '#DB2777', right: '#831843', edge: 'rgba(251,207,232,0.52)' }, // 2
-      { top: '#FFB703', left: '#F97316', right: '#9A3412', edge: 'rgba(254,240,138,0.62)' }, // 3
-      { top: '#A5F3FC', left: '#06B6D4', right: '#0E7490', edge: 'rgba(255,255,255,0.82)' }, // 4
-    ],
-    windowColor: 'rgba(255,255,255,0.55)',
-    cardAccents: ['#FF7A18', '#22D3EE', '#F43F5E', '#A855F7'],
-  },
-  light: {
-    bgStops: ['#FAF9FF', '#F0ECFF', '#EAF5FF'],
-    borderStops: ['#EA580C', '#7C3AED', '#0284C7'],
-    orbEmber: ['#FF5E3A', 0.14],
-    orbViolet: ['#8B5CF6', 0.14],
-    orbCyan: ['#06B6D4', 0.12],
-    divider: 'rgba(15,23,42,0.10)',
-    textPrimary: '#0F172A',
-    textSecondary: '#334155',
-    textMuted: '#475569',
-    pillBg: 'rgba(255,255,255,0.85)',
-    pillStroke: 'rgba(15,23,42,0.12)',
-    cardBg: 'rgba(255,255,255,0.86)',
-    cardStroke: 'rgba(15,23,42,0.10)',
-    plinthTop: '#EAE6FA',
-    plinthLeft: '#D6D0EE',
-    plinthRight: '#C1B8E2',
-    plinthGrid: 'rgba(99,102,241,0.14)',
-    plinthEdge: 'rgba(124,58,237,0.34)',
-    monthText: '#4F46E5',
-    beaconCore: '#0284C7',
-    beaconGlow: '#38BDF8',
-    calloutBg: 'rgba(255,255,255,0.95)',
-    calloutStroke: '#0284C7',
-    calloutText: '#0C4A6E',
-    liveDot: '#0284C7',
-    syncDot: '#059669',
-    starColor: '#7C3AED',
-    tiers: [
-      { top: '#DDD8F2', left: '#C8C1E5', right: '#B4ABD8', edge: 'rgba(255,255,255,0.75)' }, // 0
-      { top: '#A855F7', left: '#7C3AED', right: '#5B21B6', edge: 'rgba(243,232,255,0.75)' }, // 1
-      { top: '#FB7185', left: '#E11D48', right: '#9F1239', edge: 'rgba(255,228,230,0.75)' }, // 2
-      { top: '#FB923C', left: '#EA580C', right: '#9A3412', edge: 'rgba(255,237,213,0.82)' }, // 3
-      { top: '#22D3EE', left: '#0284C7', right: '#075985', edge: 'rgba(236,254,255,0.90)' }, // 4
-    ],
-    windowColor: 'rgba(255,255,255,0.70)',
-    cardAccents: ['#EA580C', '#0284C7', '#E11D48', '#7C3AED'],
-  },
-};
-
 // ---------------------------------------------------------------------------
-// OUTPUT A: Live 3D Isometric Contribution Skyline (1200 x 370)
+// OUTPUT A: 02 // CONTRIBUTION TOPOLOGY (1200 x 368)
+// Architectural Obsidian & Molten Tungsten Voxel Sculpture
 // ---------------------------------------------------------------------------
 
 function buildContribCitySvg(stats, mode) {
-  const P = CITY_PALETTES[mode];
-  const W_CANVAS = 1200;
-  const H_CANVAS = 370;
+  const T = STUDIO_TOKENS[mode];
+  const W = 1200;
+  const H = 368;
   const weeks = stats.weeks;
   const numWeeks = Math.max(weeks.length, 1);
 
-  // Orthographic axonometric basis vectors engineered for full 53x7 clarity in 1200x370
+  // Orthographic axonometric basis vectors engineered for full 53x7 clarity in 1200x368
   // Both vx.y > 0 and vy.y > 0 => nested loop (col 0..W-1, row 0..6) is exact painter's order!
-  const vx = { x: 17.4, y: 1.30 };
-  const vy = { x: -8.9, y: 6.65 };
+  const vx = { x: 17.5, y: 1.28 };
+  const vy = { x: -8.9, y: 6.55 };
   const fillRatio = 0.78;
   const ux = { x: vx.x * fillRatio, y: vx.y * fillRatio };
   const uy = { x: vy.x * fillRatio, y: vy.y * fillRatio };
 
-  // Compute exact horizontal centering of the 3D plinth
   const padBackCol = -0.65;
   const padFrontCol = numWeeks - 0.35;
   const padBackRow = -0.55;
@@ -604,49 +652,49 @@ function buildContribCitySvg(stats, mode) {
 
   const minRawX = Math.min(...rawPlinthCorners.map((p) => p.x));
   const maxRawX = Math.max(...rawPlinthCorners.map((p) => p.x));
-  const originX = (W_CANVAS - (minRawX + maxRawX)) / 2;
-  const originY = 152.0;
+  const originX = (W - (minRawX + maxRawX)) / 2;
+  const originY = 148.0;
 
   const iso = (col, row, h = 0) => ({
     x: originX + col * vx.x + row * vy.x,
     y: originY + col * vx.y + row * vy.y - h,
   });
 
-  // 3D Beveled Base Platform (Architectural Plinth)
-  const plinthDepth = 10.5;
+  // 3D Architectural Plinth Base
+  const plinthDepth = 10.0;
   const pt0 = iso(padBackCol, padBackRow, -1.5);
   const pt1 = iso(padFrontCol, padBackRow, -1.5);
   const pt2 = iso(padFrontCol, padFrontRow, -1.5);
   const pt3 = iso(padBackCol, padFrontRow, -1.5);
 
   const plinthSvg = `
-    <!-- 3D Architectural Plinth Base -->
+    <!-- Architectural Obsidian / Stone Plinth -->
     <g>
-      <polygon points="${f1(pt3.x)},${f1(pt3.y)} ${f1(pt2.x)},${f1(pt2.y)} ${f1(pt2.x)},${f1(pt2.y + plinthDepth)} ${f1(pt3.x)},${f1(pt3.y + plinthDepth)}" fill="${P.plinthLeft}" stroke="${P.plinthEdge}" stroke-width="0.7"/>
-      <polygon points="${f1(pt2.x)},${f1(pt2.y)} ${f1(pt1.x)},${f1(pt1.y)} ${f1(pt1.x)},${f1(pt1.y + plinthDepth)} ${f1(pt2.x)},${f1(pt2.y + plinthDepth)}" fill="${P.plinthRight}" stroke="${P.plinthEdge}" stroke-width="0.7"/>
-      <polygon points="${f1(pt0.x)},${f1(pt0.y)} ${f1(pt1.x)},${f1(pt1.y)} ${f1(pt2.x)},${f1(pt2.y)} ${f1(pt3.x)},${f1(pt3.y)}" fill="${P.plinthTop}" stroke="${P.plinthEdge}" stroke-width="1"/>
-      <polyline points="${f1(pt3.x)},${f1(pt3.y)} ${f1(pt2.x)},${f1(pt2.y)} ${f1(pt1.x)},${f1(pt1.y)}" fill="none" stroke="url(#cc-rim)" stroke-width="1.6" stroke-opacity="0.88"/>
-      <polyline points="${f1(pt3.x)},${f1(pt3.y + plinthDepth)} ${f1(pt2.x)},${f1(pt2.y + plinthDepth)} ${f1(pt1.x)},${f1(pt1.y + plinthDepth)}" fill="none" stroke="url(#cc-rim)" stroke-width="1.0" stroke-opacity="0.45"/>
+      <polygon points="${f1(pt3.x)},${f1(pt3.y)} ${f1(pt2.x)},${f1(pt2.y)} ${f1(pt2.x)},${f1(pt2.y + plinthDepth)} ${f1(pt3.x)},${f1(pt3.y + plinthDepth)}" fill="${T.plinthLeft}" stroke="${T.plinthEdge}" stroke-width="0.75"/>
+      <polygon points="${f1(pt2.x)},${f1(pt2.y)} ${f1(pt1.x)},${f1(pt1.y)} ${f1(pt1.x)},${f1(pt1.y + plinthDepth)} ${f1(pt2.x)},${f1(pt2.y + plinthDepth)}" fill="${T.plinthRight}" stroke="${T.plinthEdge}" stroke-width="0.75"/>
+      <polygon points="${f1(pt0.x)},${f1(pt0.y)} ${f1(pt1.x)},${f1(pt1.y)} ${f1(pt2.x)},${f1(pt2.y)} ${f1(pt3.x)},${f1(pt3.y)}" fill="${T.plinthTop}" stroke="${T.plinthEdge}" stroke-width="1"/>
+      <polyline points="${f1(pt3.x)},${f1(pt3.y)} ${f1(pt2.x)},${f1(pt2.y)} ${f1(pt1.x)},${f1(pt1.y)}" fill="none" stroke="url(#cc-plinth-rim)" stroke-width="1.25" stroke-opacity="0.90"/>
+      <polyline points="${f1(pt3.x)},${f1(pt3.y + plinthDepth)} ${f1(pt2.x)},${f1(pt2.y + plinthDepth)} ${f1(pt1.x)},${f1(pt1.y + plinthDepth)}" fill="none" stroke="${T.plinthRim}" stroke-width="0.75" stroke-opacity="0.45"/>
     </g>`;
 
-  // Subtle etched isometric grid lines on the plinth deck
+  // Subtle etched isometric drafting grid lines on plinth deck
   const deckGridLines = [];
   for (let c = 0; c <= numWeeks; c += 4) {
     const a = iso(c - 0.12, padBackRow + 0.15, -1.4);
     const b = iso(c - 0.12, padFrontRow - 0.15, -1.4);
     deckGridLines.push(
-      `<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" stroke="${P.plinthGrid}" stroke-width="0.75"/>`
+      `<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" stroke="${T.plinthGrid}" stroke-width="0.7"/>`
     );
   }
   for (let r = 0; r <= 7; r += 1) {
     const a = iso(padBackCol + 0.25, r - 0.12, -1.4);
     const b = iso(padFrontCol - 0.25, r - 0.12, -1.4);
     deckGridLines.push(
-      `<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" stroke="${P.plinthGrid}" stroke-width="0.65"/>`
+      `<line x1="${f1(a.x)}" y1="${f1(a.y)}" x2="${f1(b.x)}" y2="${f1(b.y)}" stroke="${T.plinthGrid}" stroke-width="0.65"/>`
     );
   }
 
-  // Month axis labels neatly aligned along the front-bottom isometric bevel (ZERO occlusion!)
+  // Month axis labels aligned along front-bottom isometric bevel
   const axisAngleDeg = (Math.atan2(vx.y, vx.x) * 180) / Math.PI;
   const monthLabels = [];
   let lastMonth = -1;
@@ -658,24 +706,24 @@ function buildContribCitySvg(stats, mode) {
     if (m !== lastMonth && col - lastLabelCol >= 3) {
       lastMonth = m;
       lastLabelCol = col;
-      const p = iso(col + 0.4, 7.15, -plinthDepth - 6.5);
+      const p = iso(col + 0.4, 7.15, -plinthDepth - 6.0);
       monthLabels.push(
-        `<text x="${f1(p.x)}" y="${f1(p.y)}" fill="${P.monthText}" fill-opacity="0.78" font-size="8.4" font-weight="700" letter-spacing="0.9" font-family="ui-monospace, Consolas, monospace" transform="rotate(${f2(axisAngleDeg)} ${f1(p.x)} ${f1(p.y)})">${escXml(SHORT_MONTHS[(m - 1) % 12])}</text>`
+        `<text x="${f1(p.x)}" y="${f1(p.y)}" fill="${T.inkMuted}" fill-opacity="0.82" font-size="8.2" font-weight="700" letter-spacing="0.9" font-family="${FONT_MONO}" transform="rotate(${f2(axisAngleDeg)} ${f1(p.x)} ${f1(p.y)})">${escXml(SHORT_MONTHS[(m - 1) % 12])}</text>`
       );
     }
   });
 
-  // Weekday axis indicators on the left isometric edge (generous left clearance)
+  // Weekday axis indicators on left isometric edge
   const weekdayLabels = [
     { r: 1, text: 'MON' },
     { r: 3, text: 'WED' },
     { r: 5, text: 'FRI' },
   ].map(({ r, text }) => {
     const p = iso(-2.05, r + 0.55, -2.5);
-    return `<text x="${f1(p.x)}" y="${f1(p.y)}" text-anchor="end" fill="${P.textMuted}" fill-opacity="0.78" font-size="7.8" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">${text}</text>`;
+    return `<text x="${f1(p.x)}" y="${f1(p.y)}" text-anchor="end" fill="${T.inkMuted}" fill-opacity="0.78" font-size="7.8" font-weight="700" letter-spacing="0.8" font-family="${FONT_MONO}">${text}</text>`;
   });
 
-  // Project and render ALL 52/53 weeks x 7 days strictly back-to-front!
+  // Render ALL 52/53 weeks x 7 days strictly back-to-front (exact painter's algorithm)
   const peakCount = Math.max(stats.peakDay.count, 1);
   const voxelParts = [];
   const towerCandidates = [];
@@ -684,19 +732,18 @@ function buildContribCitySvg(stats, mode) {
 
   for (let col = 0; col < weeks.length; col++) {
     const days = weeks[col].contributionDays || [];
-    // Sort by weekday ascending to guarantee strict row 0..6 back-to-front order
     const sortedDays = [...days].sort((a, b) => a.weekday - b.weekday);
     for (const day of sortedDays) {
       const row = Number(day.weekday);
       const count = Number(day.contributionCount || 0);
-      const tier = getContributionTier(count, peakCount);
-      const mat = P.tiers[tier];
+      const tier = getContributionTier(count, peakCount, true);
+      const mat = T.tiers[tier];
 
-      // Smooth concave height curve: base tiles = 3.6px, active towers 13px..92px (never clips!)
-      let height = 3.6;
+      // Sculptural concave height ramp: base 3.4px, active 12px..86px
+      let height = 3.4;
       if (count > 0) {
         const norm = Math.pow(count / peakCount, 0.72);
-        height = 13 + norm * 78;
+        height = 12 + norm * 74;
       }
 
       const b0 = iso(col, row, 0);
@@ -714,30 +761,28 @@ function buildContribCitySvg(stats, mode) {
         y: (t0.y + t2.y) / 2,
       };
 
-      // 3 distinct PBR-lit isometric faces: left-front wall, right-front wall, glowing rooftop
       const leftFace = `${f1(b3.x)},${f1(b3.y)} ${f1(b2.x)},${f1(b2.y)} ${f1(t2.x)},${f1(t2.y)} ${f1(t3.x)},${f1(t3.y)}`;
       const rightFace = `${f1(b2.x)},${f1(b2.y)} ${f1(b1.x)},${f1(b1.y)} ${f1(t1.x)},${f1(t1.y)} ${f1(t2.x)},${f1(t2.y)}`;
       const topFace = `${f1(t0.x)},${f1(t0.y)} ${f1(t1.x)},${f1(t1.y)} ${f1(t2.x)},${f1(t2.y)} ${f1(t3.x)},${f1(t3.y)}`;
 
       let extraFacade = '';
-      // Add sleek architectural illuminated floor striations on skyscrapers (tier >= 3)
-      if (tier >= 3 && height >= 40) {
-        const floors = Math.min(6, Math.floor((height - 12) / 11));
+      if (tier >= 3 && height >= 36) {
+        const floors = Math.min(5, Math.floor((height - 12) / 11.5));
         const lines = [];
         for (let fl = 1; fl <= floors; fl++) {
-          const fy = fl * 10.5;
+          const fy = fl * 11.0;
           lines.push(
-            `<line x1="${f1(t3.x + ux.x * 0.14)}" y1="${f1(t3.y + ux.y * 0.14 + fy)}" x2="${f1(t3.x + ux.x * 0.86)}" y2="${f1(t3.y + ux.y * 0.86 + fy)}" stroke="${P.windowColor}" stroke-width="1.15" stroke-linecap="round"/>`
+            `<line x1="${f1(t3.x + ux.x * 0.14)}" y1="${f1(t3.y + ux.y * 0.14 + fy)}" x2="${f1(t3.x + ux.x * 0.86)}" y2="${f1(t3.y + ux.y * 0.86 + fy)}" stroke="${T.windowLine}" stroke-width="0.95" stroke-linecap="round"/>`
           );
         }
-        // Subtle specular ridge edge along the vertical front corner (t2 -> b2)
+        // Crisp front corner machined edge bevel
         lines.push(
-          `<line x1="${f1(t2.x)}" y1="${f1(t2.y)}" x2="${f1(b2.x)}" y2="${f1(b2.y)}" stroke="${mat.edge}" stroke-width="0.9" stroke-opacity="0.72"/>`
+          `<line x1="${f1(t2.x)}" y1="${f1(t2.y)}" x2="${f1(b2.x)}" y2="${f1(b2.y)}" stroke="${mat.edge}" stroke-width="0.75" stroke-opacity="0.65"/>`
         );
         extraFacade = lines.join('');
       }
 
-      const strokeW = tier >= 3 ? '0.65' : '0.45';
+      const strokeW = tier >= 4 ? '0.65' : '0.45';
       voxelParts.push(
         `<polygon points="${leftFace}" fill="${mat.left}"/>` +
           `<polygon points="${rightFace}" fill="${mat.right}"/>` +
@@ -765,281 +810,274 @@ function buildContribCitySvg(stats, mode) {
     }
   }
 
-  // Animated Pulsing Vertical Laser Beacons on Top Peak Towers (up to 4 highest distinct spikes)
-  const beaconThreshold = Math.max(5, Math.ceil(peakCount * 0.52));
-  const beaconTowers = towerCandidates
-    .filter((t) => t.count >= beaconThreshold)
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 4);
+  // Surgical Architectural Tungsten Telemetry Needles (1.5px core + soft 6px <rect> glow, userSpaceOnUse gradients!)
+  const needleDefs = [];
+  const needleNodes = [];
+  const placedNeedles = [];
 
-  const beaconsSvg = beaconTowers
-    .map((t, idx) => {
-      const x = t.topCenter.x;
-      const yBase = t.topCenter.y;
-      const beamLen = t.tier === 4 ? 58 : 44;
-      const yTop = Math.max(54, yBase - beamLen);
-      const beamH = Math.max(8, yBase - yTop);
-      const delay = (idx * 0.55).toFixed(2);
-      const isPeak = peakAnchor && t.date === peakAnchor.date;
-      const gradId = t.tier === 4 ? 'cc-beam-cyan' : 'cc-beam-ember';
-      const capColor = t.tier === 4 ? P.beaconCore : '#FFB703';
-      const glowW = isPeak ? 10.0 : 7.0;
-      const coreW = isPeak ? 2.6 : 1.9;
-      const glowOp = mode === 'dark' ? '0.58' : '0.45';
+  function addTelemetryNeedle({ x, yBase, heightPx, isPrimary, delaySec, idSuffix }) {
+    const yTop = Math.max(54, yBase - heightPx);
+    const h = Math.max(12, yBase - yTop);
+    const gradId = `cc-needle-${idSuffix}`;
+    const coreW = isPrimary ? 1.5 : 1.1;
+    const glowW = isPrimary ? 6.0 : 4.2;
+    const glowOp = isPrimary ? T.needleGlowOp : (mode === 'dark' ? '0.20' : '0.16');
 
-      // Use <rect> with non-zero width & height so objectBoundingBox linearGradient renders in all engines
-      return `
-        <g class="beacon-pulse" style="animation-delay:${delay}s">
-          <rect x="${f1(x - glowW / 2)}" y="${f1(yTop)}" width="${f1(glowW)}" height="${f1(beamH)}" rx="${f1(glowW / 2)}" fill="url(#${gradId})" opacity="${glowOp}" filter="url(#cc-glow)"/>
-          <rect x="${f1(x - coreW / 2)}" y="${f1(yTop)}" width="${f1(coreW)}" height="${f1(beamH)}" rx="${f1(coreW / 2)}" fill="url(#${gradId})"/>
-          <ellipse cx="${f1(x)}" cy="${f1(yBase)}" rx="${isPeak ? '6.4' : '4.8'}" ry="${isPeak ? '2.8' : '2.1'}" fill="${capColor}" opacity="0.92"/>
-          <circle cx="${f1(x)}" cy="${f1(yTop + 8)}" r="${isPeak ? '2.5' : '1.9'}" fill="${capColor}" class="spark-rise" style="animation-delay:${delay}s"/>
-        </g>`;
-    })
-    .join('');
+    needleDefs.push(`
+    <linearGradient id="${gradId}" gradientUnits="userSpaceOnUse" x1="${f1(x)}" y1="${f1(yBase)}" x2="${f1(x)}" y2="${f1(yTop)}">
+      <stop offset="0%" stop-color="${T.needleCoreBase}" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="${T.needleMidStop}" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="${T.needleMidStop}" stop-opacity="0.06"/>
+    </linearGradient>`);
 
-  // Subtle live pulse beacon & optional TODAY callout if active today
-  let todayBeaconSvg = '';
-  if (todayAnchor) {
-    const tx = todayAnchor.topCenter.x;
-    const ty = todayAnchor.topCenter.y;
-    const alreadyHasBeam = beaconTowers.some((b) => b.date === todayAnchor.date);
-    const tyTop = Math.max(58, ty - 38);
-    const tBeamH = Math.max(8, ty - tyTop);
-    const beamPart = alreadyHasBeam
-      ? ''
-      : `<g class="beacon-pulse">
-        <rect x="${f1(tx - 3.5)}" y="${f1(tyTop)}" width="7.0" height="${f1(tBeamH)}" rx="3.5" fill="url(#cc-beam-ember)" opacity="${mode === 'dark' ? '0.52' : '0.40'}" filter="url(#cc-glow)"/>
-        <rect x="${f1(tx - 1.0)}" y="${f1(tyTop)}" width="2.0" height="${f1(tBeamH)}" rx="1.0" fill="url(#cc-beam-ember)"/>
-        <ellipse cx="${f1(tx)}" cy="${f1(ty)}" rx="4.5" ry="2.0" fill="#FFB703" opacity="0.92"/>
-      </g>`;
-    const farFromPeak = !peakAnchor || Math.abs(tx - peakAnchor.topCenter.x) > 190;
-    let todayPill = '';
-    if (farFromPeak && todayAnchor.count >= 2) {
-      const pw = 104;
-      const ph = 21;
-      const bx = clamp(tx - pw - 20, 740, W_CANVAS - pw - 30);
-      const by = clamp(ty - 36, 56, 175);
-      const ey = by + ph / 2;
-      const tColor = mode === 'dark' ? '#FF7A18' : '#EA580C';
-      const tText = mode === 'dark' ? '#FFEDD5' : '#9A3412';
-      todayPill = `
-        <g>
-          <polyline points="${f1(tx)},${f1(ty - 4)} ${f1(tx)},${f1(ey)} ${f1(bx + pw)},${f1(ey)}" fill="none" stroke="${tColor}" stroke-width="1.0" stroke-opacity="0.72" stroke-dasharray="2.5 2"/>
-          <circle cx="${f1(tx)}" cy="${f1(ty - 4)}" r="2.3" fill="${tColor}"/>
-          <rect x="${f1(bx)}" y="${f1(by)}" width="${pw}" height="${ph}" rx="10.5" fill="${P.calloutBg}" stroke="${tColor}" stroke-opacity="0.68" stroke-width="1"/>
-          <text x="${f1(bx + pw / 2)}" y="${f1(by + 13.8)}" text-anchor="middle" fill="${tText}" font-size="8.8" font-weight="800" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">TODAY · ${todayAnchor.count}</text>
-        </g>`;
-    }
-    todayBeaconSvg = beamPart + todayPill;
+    needleNodes.push(`
+      <g class="needle-pulse" style="animation-delay:${delaySec}s">
+        <rect x="${f1(x - glowW / 2)}" y="${f1(yTop)}" width="${f1(glowW)}" height="${f1(h)}" rx="${f1(glowW / 2)}" fill="url(#${gradId})" opacity="${glowOp}" filter="url(#cc-needle-blur)"/>
+        <rect x="${f1(x - coreW / 2)}" y="${f1(yTop)}" width="${f1(coreW)}" height="${f1(h)}" rx="0.6" fill="url(#${gradId})"/>
+        <ellipse cx="${f1(x)}" cy="${f1(yBase)}" rx="${isPrimary ? '4.4' : '3.2'}" ry="${isPrimary ? '1.9' : '1.4'}" fill="${T.accentBright}" stroke="${T.accent}" stroke-width="0.65" opacity="0.92"/>
+        <circle cx="${f1(x)}" cy="${f1(yTop)}" r="${isPrimary ? '2.3' : '1.6'}" fill="${T.accentBright}" stroke="${T.accent}" stroke-width="0.9" class="pinnacle-dot" style="animation-delay:${delaySec}s"/>
+      </g>`);
+
+    placedNeedles.push({ x, yBase, yTop });
+    return { x, yBase, yTop };
   }
 
-  // Crisp floating micro-callout tag on the #1 Peak Tower (mathematically clamped inside viewport)
-  let peakCalloutSvg = '';
+  let peakNeedleGeom = null;
   if (peakAnchor && peakAnchor.count > 0) {
-    const px = peakAnchor.topCenter.x;
-    const py = peakAnchor.topCenter.y;
-    const pillW = 148;
+    peakNeedleGeom = addTelemetryNeedle({
+      x: peakAnchor.topCenter.x,
+      yBase: peakAnchor.topCenter.y,
+      heightPx: 46,
+      isPrimary: true,
+      delaySec: '0.00',
+      idSuffix: 'peak',
+    });
+  }
+
+  let todayNeedleGeom = null;
+  const todayDistinctFromPeak =
+    todayAnchor && (!peakAnchor || todayAnchor.date !== peakAnchor.date);
+  if (todayDistinctFromPeak) {
+    todayNeedleGeom = addTelemetryNeedle({
+      x: todayAnchor.topCenter.x,
+      yBase: todayAnchor.topCenter.y,
+      heightPx: 38,
+      isPrimary: true,
+      delaySec: '0.85',
+      idSuffix: 'today',
+    });
+  }
+
+  // Up to 2 secondary peak spire filaments (only if spatially separated so skyline stays razor clean)
+  const secondaryThreshold = Math.max(5, Math.ceil(peakCount * 0.56));
+  const secondaryTowers = towerCandidates
+    .filter((t) => {
+      if (t.count < secondaryThreshold) return false;
+      if (peakAnchor && t.date === peakAnchor.date) return false;
+      if (todayAnchor && t.date === todayAnchor.date) return false;
+      return true;
+    })
+    .sort((a, b) => b.count - a.count);
+
+  let secIdx = 0;
+  for (const t of secondaryTowers) {
+    if (secIdx >= 2) break;
+    const tooClose = placedNeedles.some((n) => Math.abs(n.x - t.topCenter.x) < 26);
+    if (tooClose) continue;
+    addTelemetryNeedle({
+      x: t.topCenter.x,
+      yBase: t.topCenter.y,
+      heightPx: 30,
+      isPrimary: false,
+      delaySec: (0.45 + secIdx * 0.65).toFixed(2),
+      idSuffix: `sec${secIdx}`,
+    });
+    secIdx += 1;
+  }
+
+  // Razor-sharp monospace callout pills (PEAK & TODAY)
+  let peakCalloutSvg = '';
+  let peakBoxRect = null;
+  if (peakAnchor && peakNeedleGeom) {
+    const px = peakNeedleGeom.x;
+    const pyAnchor = peakNeedleGeom.yTop;
+    const calloutText = `PEAK · ${peakAnchor.count} · ${formatShortDate(peakAnchor.date)}`;
+    const pillW = 152;
     const pillH = 22;
-    const placeRight = px < 820;
-    const boxX = clamp(placeRight ? px + 26 : px - 26 - pillW, 240, W_CANVAS - pillW - 32);
-    const boxY = clamp(py - 46, 56, 150);
+    const placeRight = px < 800;
+    const boxX = clamp(placeRight ? px + 24 : px - 24 - pillW, 224, W - pillW - 28);
+    const boxY = clamp(pyAnchor - pillH / 2, 48, 138);
     const elbowX = placeRight ? boxX : boxX + pillW;
     const elbowY = boxY + pillH / 2;
-    const calloutText = `PEAK · ${peakAnchor.count} · ${formatShortDate(peakAnchor.date)}`;
+    peakBoxRect = { x1: boxX, x2: boxX + pillW, y1: boxY, y2: boxY + pillH };
 
     peakCalloutSvg = `
       <g>
-        <polyline points="${f1(px)},${f1(py - 4)} ${f1(px)},${f1(elbowY)} ${f1(elbowX)},${f1(elbowY)}" fill="none" stroke="${P.calloutStroke}" stroke-width="1.05" stroke-opacity="0.72" stroke-dasharray="2.5 2"/>
-        <circle cx="${f1(px)}" cy="${f1(py - 4)}" r="2.4" fill="${P.calloutStroke}"/>
-        <rect x="${f1(boxX)}" y="${f1(boxY)}" width="${pillW}" height="${pillH}" rx="11" fill="${P.calloutBg}" stroke="${P.calloutStroke}" stroke-opacity="0.65" stroke-width="1"/>
-        <text x="${f1(boxX + pillW / 2)}" y="${f1(boxY + 14.5)}" text-anchor="middle" fill="${P.calloutText}" font-size="9.2" font-weight="800" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">${escXml(calloutText)}</text>
+        <polyline points="${f1(px)},${f1(pyAnchor)} ${f1(px)},${f1(elbowY)} ${f1(elbowX)},${f1(elbowY)}" fill="none" stroke="${T.accent}" stroke-width="1" stroke-opacity="0.72" stroke-dasharray="2.5 2"/>
+        <rect x="${f1(boxX)}" y="${f1(boxY)}" width="${pillW}" height="${pillH}" rx="4" fill="${T.surface}" stroke="${T.accentStrongBorder}" stroke-width="1"/>
+        <rect x="${f1(boxX + 8)}" y="${f1(boxY + 8.5)}" width="5" height="5" rx="1" fill="${T.accent}"/>
+        <text x="${f1(boxX + 20)}" y="${f1(boxY + 14.3)}" fill="${T.inkPrimary}" font-size="8.9" font-weight="700" letter-spacing="0.8" font-family="${FONT_MONO}">${escXml(calloutText)}</text>
       </g>`;
   }
 
-  // Upper-left open-sky Voxel Intensity Legend (symmetrically balanced inside pill)
-  const legendSwatches = P.tiers
-    .map((t, i) => {
-      const sx = 82 + i * 16;
-      const sy = 67.5;
-      const h = 3.2 + i * 0.7;
-      return `<polygon points="${sx},${f1(sy - 3.6)} ${f1(sx + 5.2)},${f1(sy - 1.2)} ${sx},${f1(sy + 1.2)} ${f1(sx - 5.2)},${f1(sy - 1.2)}" fill="${t.top}" stroke="${t.edge}" stroke-width="0.4"/>` +
-        `<polygon points="${f1(sx - 5.2)},${f1(sy - 1.2)} ${sx},${f1(sy + 1.2)} ${sx},${f1(sy + 1.2 + h)} ${f1(sx - 5.2)},${f1(sy - 1.2 + h)}" fill="${t.left}"/>` +
-        `<polygon points="${sx},${f1(sy + 1.2)} ${f1(sx + 5.2)},${f1(sy - 1.2)} ${f1(sx + 5.2)},${f1(sy - 1.2 + h)} ${sx},${f1(sy + 1.2 + h)}" fill="${t.right}"/>`;
+  let todayCalloutSvg = '';
+  if (todayAnchor && todayDistinctFromPeak && todayNeedleGeom) {
+    const tx = todayNeedleGeom.x;
+    const tyAnchor = todayNeedleGeom.yTop;
+    const pillW = 104;
+    const pillH = 22;
+    const boxX = clamp(tx - pillW - 22, 680, W - pillW - 28);
+    let boxY = clamp(tyAnchor - pillH / 2, 48, 176);
+
+    // Prevent any overlap with Peak pill
+    const collidesPeak =
+      peakBoxRect &&
+      boxX < peakBoxRect.x2 + 12 &&
+      boxX + pillW > peakBoxRect.x1 - 12 &&
+      boxY < peakBoxRect.y2 + 8 &&
+      boxY + pillH > peakBoxRect.y1 - 8;
+    if (collidesPeak) {
+      boxY = clamp(peakBoxRect.y2 + 10, 82, 184);
+    }
+    const elbowY = boxY + pillH / 2;
+
+    todayCalloutSvg = `
+      <g>
+        <polyline points="${f1(tx)},${f1(tyAnchor)} ${f1(tx)},${f1(elbowY)} ${f1(boxX + pillW)},${f1(elbowY)}" fill="none" stroke="${T.accent}" stroke-width="1" stroke-opacity="0.72" stroke-dasharray="2.5 2"/>
+        <rect x="${f1(boxX)}" y="${f1(boxY)}" width="${pillW}" height="${pillH}" rx="4" fill="${T.surface}" stroke="${T.accentStrongBorder}" stroke-width="1"/>
+        <circle cx="${f1(boxX + 11)}" cy="${f1(boxY + 11)}" r="2.6" fill="${T.accent}" class="pinnacle-dot"/>
+        <text x="${f1(boxX + 20)}" y="${f1(boxY + 14.3)}" fill="${T.inkPrimary}" font-size="8.9" font-weight="700" letter-spacing="0.8" font-family="${FONT_MONO}">TODAY · ${todayAnchor.count}</text>
+      </g>`;
+  }
+
+  // Upper-left open-sky Architectural Intensity Scale Legend (tiers 0..4)
+  const legendSwatches = [0, 1, 2, 3, 4]
+    .map((tierIdx, i) => {
+      const mat = T.tiers[tierIdx];
+      const sx = 84 + i * 16;
+      const sy = 64.5;
+      const h = 3.0 + i * 0.65;
+      return (
+        `<polygon points="${sx},${f1(sy - 3.4)} ${f1(sx + 5.0)},${f1(sy - 1.1)} ${sx},${f1(sy + 1.2)} ${f1(sx - 5.0)},${f1(sy - 1.1)}" fill="${mat.top}" stroke="${mat.edge}" stroke-width="0.4"/>` +
+        `<polygon points="${f1(sx - 5.0)},${f1(sy - 1.1)} ${sx},${f1(sy + 1.2)} ${sx},${f1(sy + 1.2 + h)} ${f1(sx - 5.0)},${f1(sy - 1.1 + h)}" fill="${mat.left}"/>` +
+        `<polygon points="${sx},${f1(sy + 1.2)} ${f1(sx + 5.0)},${f1(sy - 1.1)} ${f1(sx + 5.0)},${f1(sy - 1.1 + h)} ${sx},${f1(sy + 1.2 + h)}" fill="${mat.right}"/>`
+      );
     })
     .join('');
 
   const legendSvg = `
     <g>
-      <rect x="28" y="55" width="174" height="25" rx="12.5" fill="${P.pillBg}" stroke="${P.pillStroke}" stroke-width="1"/>
-      <text x="41" y="70.5" fill="${P.textMuted}" font-size="8.4" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">LESS</text>
+      <rect x="28" y="52" width="178" height="24" rx="6" fill="${T.surface}" stroke="${T.border}" stroke-width="1"/>
+      <text x="40" y="67" fill="${T.inkMuted}" font-size="8.2" font-weight="700" letter-spacing="0.9" font-family="${FONT_MONO}">LESS</text>
       ${legendSwatches}
-      <text x="189" y="70.5" text-anchor="end" fill="${P.textMuted}" font-size="8.4" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">MORE</text>
-    </g>`;
+      <text x="194" y="67" text-anchor="end" fill="${T.inkMuted}" font-size="8.2" font-weight="700" letter-spacing="0.9" font-family="${FONT_MONO}">MORE</text>
+    </g>
+    <text x="${W - 28}" y="66.5" text-anchor="end" fill="${T.inkMuted}" fill-opacity="0.76" font-size="8.4" font-weight="600" letter-spacing="1.0" font-family="${FONT_MONO}">53W × 7D VOXEL TOPOLOGY · GRAPHQL</text>`;
 
-  // Bottom 4 Live Telemetry Cards (exact symmetry across 1200px width)
+  // Bottom 4-Column Unified Architectural KPI Bar (clean 1px dividers, ZERO garish colored left-bars)
   const streakUnit = stats.currentStreak === 1 ? 'DAY' : 'DAYS';
   const longestUnit = stats.longestStreak === 1 ? 'DAY' : 'DAYS';
   const streakSub =
     stats.currentStreak > 0
-      ? `ACTIVE · ${stats.streakLastDate}`
-      : `LAST ACTIVE · ${stats.peakDay.date || '52W WINDOW'}`;
+      ? `ACTIVE · ${formatShortDate(stats.streakLastDate)}`
+      : `LAST · ${formatShortDate(stats.peakDay.date)}`;
 
-  const cards = [
+  const kpis = [
     {
       label: 'TOTAL CONTRIBUTIONS',
       value: formatNumber(stats.totalContributions),
-      sub: `${formatNumber(stats.totalCommits)} COMMITS · ${stats.totalReposCreated} NEW REPOS`,
-      accent: P.cardAccents[0],
+      sub: `${formatNumber(stats.totalCommits)} COMMITS · ${stats.totalReposCreated} REPOS`,
+      isAccent: true,
     },
     {
       label: 'CURRENT STREAK',
       value: `${stats.currentStreak} ${streakUnit}`,
       sub: streakSub,
-      accent: P.cardAccents[1],
+      isAccent: false,
     },
     {
       label: 'LONGEST STREAK',
       value: `${stats.longestStreak} ${longestUnit}`,
-      sub: `BEST RUN · ${stats.activeDays} ACTIVE DAYS`,
-      accent: P.cardAccents[2],
+      sub: `${stats.activeDays} ACTIVE DAYS`,
+      isAccent: false,
     },
     {
       label: 'PEAK DAY OUTPUT',
       value: `${stats.peakDay.count} COMMITS`,
-      sub: `${stats.peakDay.date || 'N/A'} · AVG ${stats.avgPerActiveDay.toFixed(1)}/DAY`,
-      accent: P.cardAccents[3],
+      sub: `${formatShortDate(stats.peakDay.date)} · ${stats.avgPerActiveDay.toFixed(1)}/DAY`,
+      isAccent: true,
     },
   ];
 
-  const cardY = 298;
-  const cardH = 56;
-  const cardGap = 14;
-  const cardW = (W_CANVAS - 56 - cardGap * 3) / 4; // 275.5px each
+  const kpiX = 28;
+  const kpiY = 296;
+  const kpiW = W - 56; // 1144
+  const kpiH = 58;
+  const colW = kpiW / 4; // 286
 
-  const cardsSvg = cards
-    .map((c, idx) => {
-      const cx = 28 + idx * (cardW + cardGap);
+  const kpiCellsSvg = kpis
+    .map((k, idx) => {
+      const cx = kpiX + idx * colW;
+      const divider =
+        idx > 0
+          ? `<line x1="${f1(cx)}" y1="${kpiY + 10}" x2="${f1(cx)}" y2="${kpiY + kpiH - 10}" stroke="${T.border}" stroke-width="1"/>`
+          : '';
+      const markerFill = k.isAccent ? T.accent : T.gunmetal;
       return `
-      <g transform="translate(${f1(cx)}, ${cardY})">
-        <rect x="0" y="0" width="${f1(cardW)}" height="${cardH}" rx="12" fill="${P.cardBg}" stroke="${P.cardStroke}" stroke-width="1"/>
-        <rect x="0" y="10" width="3.6" height="${cardH - 20}" rx="1.8" fill="${c.accent}"/>
-        <text x="15" y="18" fill="${P.textMuted}" font-size="8.6" font-weight="700" letter-spacing="0.9" font-family="ui-monospace, Consolas, monospace">${escXml(c.label)}</text>
-        <text x="15" y="37" fill="${P.textPrimary}" font-size="16.8" font-weight="800" letter-spacing="-0.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">${escXml(c.value)}</text>
-        <text x="${f1(cardW - 13)}" y="49" text-anchor="end" fill="${P.textMuted}" font-size="8.2" font-weight="600" letter-spacing="0.45" font-family="ui-monospace, Consolas, monospace">${escXml(c.sub)}</text>
+      ${divider}
+      <g>
+        <rect x="${f1(cx + 18)}" y="${kpiY + 12.5}" width="4.5" height="4.5" rx="1" fill="${markerFill}"/>
+        <text x="${f1(cx + 28)}" y="${kpiY + 17.5}" fill="${T.inkMuted}" font-size="8.4" font-weight="700" letter-spacing="1.0" font-family="${FONT_MONO}">${escXml(k.label)}</text>
+        <text x="${f1(cx + 18)}" y="${kpiY + 42.5}" fill="${T.inkPrimary}" font-size="18.2" font-weight="800" letter-spacing="-0.3" font-family="${FONT_SANS}">${escXml(k.value)}</text>
+        <text x="${f1(cx + colW - 18)}" y="${kpiY + 42}" text-anchor="end" fill="${T.inkMuted}" font-size="8.3" font-weight="600" letter-spacing="0.55" font-family="${FONT_MONO}">${escXml(k.sub)}</text>
       </g>`;
     })
     .join('');
 
-  // Subtle deterministic atmospheric stars in the upper studio sky (dark mode only)
-  const starsSvg =
-    mode === 'dark'
-      ? [
-          [260, 68, 1.1, 0.35],
-          [348, 86, 0.9, 0.25],
-          [442, 64, 1.2, 0.38],
-          [690, 74, 1.0, 0.30],
-          [785, 62, 1.3, 0.42],
-          [880, 82, 0.9, 0.26],
-          [972, 66, 1.2, 0.36],
-          [1078, 78, 1.0, 0.32],
-          [1135, 96, 0.9, 0.25],
-          [110, 108, 1.0, 0.28],
-        ]
-          .map(
-            ([x, y, r, op]) =>
-              `<circle cx="${x}" cy="${y}" r="${r}" fill="${P.starColor}" opacity="${op}"/>`
-          )
-          .join('')
-      : '';
+  const kpiBarSvg = `
+    <!-- Unified 4-Column Architectural KPI Strip -->
+    <g>
+      <rect x="${kpiX}" y="${kpiY}" width="${kpiW}" height="${kpiH}" rx="8" fill="${T.surface}" stroke="${T.border}" stroke-width="1"/>
+      ${kpiCellsSvg}
+    </g>`;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W_CANVAS} ${H_CANVAS}" width="100%" role="img" aria-label="Live 3D Isometric Contribution Skyline for ${escXml(USERNAME)} — ${stats.totalContributions} contributions over 52 weeks">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="02 Contribution Topology — Live 3D Architectural Voxel Sculpture for ${escXml(USERNAME)} (${stats.totalContributions} contributions)">
   <defs>
     <clipPath id="cc-clip">
-      <rect x="1" y="1" width="${W_CANVAS - 2}" height="${H_CANVAS - 2}" rx="18"/>
+      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14"/>
     </clipPath>
-    <linearGradient id="cc-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${P.bgStops[0]}"/>
-      <stop offset="52%" stop-color="${P.bgStops[1]}"/>
-      <stop offset="100%" stop-color="${P.bgStops[2]}"/>
-    </linearGradient>
-    <linearGradient id="cc-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${P.borderStops[0]}" stop-opacity="0.80"/>
-      <stop offset="50%" stop-color="${P.borderStops[1]}" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="${P.borderStops[2]}" stop-opacity="0.80"/>
-    </linearGradient>
-    <linearGradient id="cc-rim" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${P.borderStops[0]}"/>
-      <stop offset="50%" stop-color="${P.borderStops[1]}"/>
-      <stop offset="100%" stop-color="${P.borderStops[2]}"/>
-    </linearGradient>
-    <radialGradient id="cc-orb-ember" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${P.orbEmber[0]}" stop-opacity="${P.orbEmber[1]}"/>
-      <stop offset="100%" stop-color="${P.orbEmber[0]}" stop-opacity="0"/>
+    <radialGradient id="cc-vignette" cx="50%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="${T.vignetteSpot}" stop-opacity="${T.vignetteOp}"/>
+      <stop offset="100%" stop-color="${T.chassisBg}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="cc-orb-violet" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${P.orbViolet[0]}" stop-opacity="${P.orbViolet[1]}"/>
-      <stop offset="100%" stop-color="${P.orbViolet[0]}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="cc-orb-cyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${P.orbCyan[0]}" stop-opacity="${P.orbCyan[1]}"/>
-      <stop offset="100%" stop-color="${P.orbCyan[0]}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="cc-beam-cyan" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="${P.beaconCore}" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="${P.beaconGlow}" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="${P.beaconGlow}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="cc-beam-ember" x1="0%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#FDE047" stop-opacity="0.92"/>
-      <stop offset="55%" stop-color="#FF7A18" stop-opacity="0.50"/>
-      <stop offset="100%" stop-color="#FF7A18" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="cc-glow" x="-160%" y="-25%" width="420%" height="150%">
-      <feGaussianBlur stdDeviation="3.2"/>
+    <linearGradient id="cc-plinth-rim" gradientUnits="userSpaceOnUse" x1="${f1(pt3.x)}" y1="${f1(pt3.y)}" x2="${f1(pt1.x)}" y2="${f1(pt1.y)}">
+      <stop offset="0%" stop-color="${T.plinthRim}" stop-opacity="0.55"/>
+      <stop offset="52%" stop-color="${T.accent}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="${T.plinthRim}" stop-opacity="0.55"/>
+    </linearGradient>${needleDefs.join('')}
+    <filter id="cc-needle-blur" x="-180%" y="-20%" width="460%" height="140%">
+      <feGaussianBlur stdDeviation="2.4"/>
     </filter>
   </defs>
 
   <style>
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.30; }
-    }
-    @keyframes beaconPulse {
+    @keyframes needlePulse {
       0%, 100% { opacity: 0.96; }
-      50% { opacity: 0.52; }
+      50% { opacity: 0.62; }
     }
-    @keyframes sparkRise {
-      0% { transform: translateY(14px); opacity: 0; }
-      25% { opacity: 0.95; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(-10px); opacity: 0; }
+    @keyframes pinnaclePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
-    .live-pulse { animation: livePulse 2.4s ease-in-out infinite; }
-    .beacon-pulse { animation: beaconPulse 3.0s ease-in-out infinite; }
-    .spark-rise { animation: sparkRise 2.8s ease-out infinite; }
+    .needle-pulse { animation: needlePulse 3.2s ease-in-out infinite; }
+    .pinnacle-dot { animation: pinnaclePulse 2.4s ease-in-out infinite; }
   </style>
 
   <g clip-path="url(#cc-clip)">
-    <rect x="0" y="0" width="${W_CANVAS}" height="${H_CANVAS}" fill="url(#cc-bg)"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="${T.chassisBg}"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#cc-vignette)"/>
 
-    <!-- Volumetric Studio Lighting -->
-    <circle cx="580" cy="175" r="260" fill="url(#cc-orb-violet)"/>
-    <circle cx="290" cy="145" r="200" fill="url(#cc-orb-ember)"/>
-    <circle cx="930" cy="170" r="210" fill="url(#cc-orb-cyan)"/>
-    ${starsSvg}
-
-    <!-- Top Studio Header Chrome -->
-    <g>
-      <circle cx="34" cy="25" r="4" fill="${P.liveDot}" class="live-pulse"/>
-      <text x="47" y="29" fill="${P.textPrimary}" font-size="11.6" font-weight="800" letter-spacing="1.2" font-family="ui-monospace, Consolas, monospace">LIVE 3D CONTRIBUTION SKYLINE<tspan fill="${P.textMuted}" font-weight="600"> // 52-WEEK GRAPHQL VOXEL ENGINE</tspan></text>
-
-      <rect x="928" y="13" width="244" height="24" rx="12" fill="${P.pillBg}" stroke="${P.pillStroke}" stroke-width="1"/>
-      <circle cx="943" cy="25" r="3.4" fill="${P.syncDot}" class="live-pulse"/>
-      <text x="954" y="28.5" fill="${P.textSecondary}" font-size="9.6" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">SYNCED ${escXml(stats.syncedLabel)}</text>
-      <line x1="28" y1="45" x2="1172" y2="45" stroke="${P.divider}" stroke-width="1"/>
-    </g>
-
+    ${buildUnifiedHeader(W, T, '02', 'CONTRIBUTION TOPOLOGY', `SYNCED ${stats.syncedLabel}`)}
     ${legendSvg}
     ${plinthSvg}
     <g>${deckGridLines.join('')}</g>
@@ -1048,16 +1086,16 @@ function buildContribCitySvg(stats, mode) {
     <!-- 3D Isometric Contribution Voxels (strict back-to-front painter's order) -->
     <g>${voxelParts.join('')}</g>
 
-    <!-- Peak Laser Beacons and Floating Callout -->
-    ${beaconsSvg}
-    ${todayBeaconSvg}
+    <!-- Surgical Architectural Tungsten Telemetry Needles and Callouts -->
     ${peakCalloutSvg}
+    ${todayCalloutSvg}
+    <g>${needleNodes.join('')}</g>
 
-    <!-- Live Bottom Telemetry Strip -->
-    ${cardsSvg}
+    ${kpiBarSvg}
+    ${buildCornerFiducials(W, H, T.fiducial)}
   </g>
 
-  <rect x="1" y="1" width="${W_CANVAS - 2}" height="${H_CANVAS - 2}" rx="18" fill="none" stroke="url(#cc-border)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="${T.border}" stroke-width="1"/>
 </svg>`;
 
   validateSvgXml(svg, `contrib-city-${mode}.svg`);
@@ -1065,82 +1103,34 @@ function buildContribCitySvg(stats, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// OUTPUT B: Live Holo-Telemetry & Language Spectrum HUD (1200 x 268)
+// OUTPUT B: 03 // LIVE TELEMETRY (1200 x 264)
+// Leica / Linear Precision Instrument (3 Hairline-Divided Columns)
 // ---------------------------------------------------------------------------
 
-const TELEMETRY_PALETTES = {
-  dark: {
-    bgStops: ['#080811', '#110B22', '#081320'],
-    borderStops: ['#FF6B35', '#A855F7', '#22D3EE'],
-    orbLeft: ['#A855F7', 0.20],
-    orbRight: ['#06B6D4', 0.18],
-    divider: 'rgba(148,163,184,0.14)',
-    panelBg: 'rgba(16,18,36,0.72)',
-    panelStroke: 'rgba(255,255,255,0.10)',
-    rowBg: 'rgba(255,255,255,0.045)',
-    rowStroke: 'rgba(255,255,255,0.09)',
-    trackBg: 'rgba(255,255,255,0.08)',
-    textPrimary: '#F8FAFC',
-    textSecondary: '#CBD5E1',
-    textMuted: '#94A3B8',
-    pillBg: 'rgba(255,255,255,0.055)',
-    pillStroke: 'rgba(255,255,255,0.13)',
-    donutRingBg: 'rgba(255,255,255,0.07)',
-    donutHalo: 'rgba(167,139,250,0.42)',
-    donutTick: 'rgba(148,163,184,0.34)',
-    donutCore: '#0C0E1D',
-    badgeBg: 'rgba(255,255,255,0.06)',
-    liveDot: '#FF7A18',
-    syncDot: '#22D3EE',
-  },
-  light: {
-    bgStops: ['#FAF9FF', '#F0ECFF', '#EAF5FF'],
-    borderStops: ['#EA580C', '#7C3AED', '#0284C7'],
-    orbLeft: ['#A855F7', 0.11],
-    orbRight: ['#06B6D4', 0.10],
-    divider: 'rgba(15,23,42,0.10)',
-    panelBg: 'rgba(255,255,255,0.82)',
-    panelStroke: 'rgba(15,23,42,0.10)',
-    rowBg: 'rgba(15,23,42,0.032)',
-    rowStroke: 'rgba(15,23,42,0.08)',
-    trackBg: 'rgba(15,23,42,0.08)',
-    textPrimary: '#0F172A',
-    textSecondary: '#334155',
-    textMuted: '#475569',
-    pillBg: 'rgba(255,255,255,0.88)',
-    pillStroke: 'rgba(15,23,42,0.12)',
-    donutRingBg: 'rgba(15,23,42,0.08)',
-    donutHalo: 'rgba(124,58,237,0.36)',
-    donutTick: 'rgba(71,85,105,0.32)',
-    donutCore: '#FFFFFF',
-    badgeBg: 'rgba(15,23,42,0.055)',
-    liveDot: '#EA580C',
-    syncDot: '#0284C7',
-  },
-};
-
 function buildTelemetrySvg(stats, mode) {
-  const P = TELEMETRY_PALETTES[mode];
-  const W_CANVAS = 1200;
-  const H_CANVAS = 268;
+  const T = STUDIO_TOKENS[mode];
+  const W = 1200;
+  const H = 264;
 
-  // --- PANEL 1 (Left: x=28, w=392, y=54, h=198) : Language Spectrum Donut + Top 5 Legend ---
-  const dcx = 112;
+  // Column x-boundaries (strict 1px vertical architectural hairlines from y=40 to y=263)
+  const col1End = 424;
+  const col2End = 790;
+
+  // --- COL 1 (0..424): Language Spectrum Dial (Cohesive Tungsten-to-Titanium Palette) ---
+  const dcx = 98;
   const dcy = 158;
-  const donutR = 49;
+  const donutR = 50;
   const circumference = 2 * Math.PI * donutR;
 
   const langs = stats.topLanguages.length
     ? stats.topLanguages
-    : [{ name: 'Code', bytes: 1, pct: 100, color: '#A855F7' }];
+    : [{ name: 'Code', bytes: 1, pct: 100 }];
 
-  // Compute arc lengths summing cleanly to circumference with crisp 2.6px gaps
-  const gapPx = langs.length > 1 ? 2.6 : 0;
+  const gapPx = langs.length > 1 ? 2.4 : 0;
   const usableCirc = Math.max(20, circumference - gapPx * langs.length);
   const sumPct = langs.reduce((s, l) => s + l.pct, 0) || 100;
   const rawArcs = langs.map((l) => (l.pct / sumPct) * usableCirc);
 
-  // Give tiny languages a minimum visible 4px arc sliver without breaking ring closure
   const minArc = 4.2;
   let deficit = 0;
   const arcs = rawArcs.map((a) => {
@@ -1158,229 +1148,209 @@ function buildTelemetrySvg(stats, mode) {
   const donutSegments = langs
     .map((l, i) => {
       const len = arcs[i];
-      const color = calibrateLangColor(l.name, l.color, mode);
-      const seg = `<circle cx="${dcx}" cy="${dcy}" r="${donutR}" fill="none" stroke="${color}" stroke-width="11.5" stroke-dasharray="${f2(len)} ${f2(circumference - len)}" stroke-dashoffset="${f2(-runningOffset)}" transform="rotate(-90 ${dcx} ${dcy})"/>`;
+      const color = T.langSpectrum[i] || T.langSpectrum[T.langSpectrum.length - 1];
+      const seg = `<circle cx="${dcx}" cy="${dcy}" r="${donutR}" fill="none" stroke="${color}" stroke-width="10.5" stroke-dasharray="${f2(len)} ${f2(circumference - len)}" stroke-dashoffset="${f2(-runningOffset)}" transform="rotate(-90 ${dcx} ${dcy})"/>`;
       runningOffset += len + gapPx;
       return seg;
     })
     .join('\n      ');
 
-  // Inner subtle radial tick compass around donut center
+  // Precision inner micrometer ticks around dial center
   const innerTicks = [];
   for (let i = 0; i < 24; i++) {
     const ang = (i * 15 * Math.PI) / 180;
-    const r1 = 36;
-    const r2 = i % 3 === 0 ? 40 : 38.2;
+    const r1 = 36.5;
+    const r2 = i % 3 === 0 ? 40.0 : 38.4;
     innerTicks.push(
-      `<line x1="${f1(dcx + Math.cos(ang) * r1)}" y1="${f1(dcy + Math.sin(ang) * r1)}" x2="${f1(dcx + Math.cos(ang) * r2)}" y2="${f1(dcy + Math.sin(ang) * r2)}" stroke="${P.donutTick}" stroke-width="${i % 3 === 0 ? '1.1' : '0.7'}"/>`
+      `<line x1="${f1(dcx + Math.cos(ang) * r1)}" y1="${f1(dcy + Math.sin(ang) * r1)}" x2="${f1(dcx + Math.cos(ang) * r2)}" y2="${f1(dcy + Math.sin(ang) * r2)}" stroke="${T.donutTick}" stroke-width="${i % 3 === 0 ? '1.0' : '0.65'}"/>`
     );
   }
 
   const primaryLang = langs[0];
-  const primaryLangColor = calibrateLangColor(primaryLang.name, primaryLang.color, mode);
 
-  // Top 5 languages legend rows inside right half of Panel 1 (x = 192 .. 404)
+  // Tabular top-5 language legend (x = 186..400)
   const langRows = langs
     .map((l, idx) => {
-      const y = 96 + idx * 30;
-      const color = calibrateLangColor(l.name, l.color, mode);
-      const barW = 206;
-      const fillW = clamp((l.pct / 100) * barW, 6.5, barW);
+      const y = 96 + idx * 31;
+      const color = T.langSpectrum[idx] || T.langSpectrum[T.langSpectrum.length - 1];
+      const barW = 214;
+      const fillW = clamp((l.pct / 100) * barW, 5.0, barW);
       return `
       <g>
-        <circle cx="196" cy="${y - 3.5}" r="3.8" fill="${color}"/>
-        <text x="207" y="${y}" fill="${P.textPrimary}" font-size="11.2" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">${escXml(truncateText(l.name, 14))}</text>
-        <text x="402" y="${y}" text-anchor="end" fill="${P.textSecondary}" font-size="10.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">${l.pct.toFixed(1)}%</text>
-        <rect x="196" y="${y + 6.5}" width="${barW}" height="3.6" rx="1.8" fill="${P.trackBg}"/>
-        <rect x="196" y="${y + 6.5}" width="${f1(fillW)}" height="3.6" rx="1.8" fill="${color}"/>
+        <rect x="186" y="${y - 7.5}" width="6" height="6" rx="1.5" fill="${color}"/>
+        <text x="198" y="${y}" fill="${T.inkPrimary}" font-size="10.8" font-weight="600" font-family="${FONT_SANS}">${escXml(truncateText(l.name, 14))}</text>
+        <text x="400" y="${y}" text-anchor="end" fill="${T.inkSecondary}" font-size="10.0" font-weight="700" font-family="${FONT_MONO}">${l.pct.toFixed(1)}%</text>
+        <rect x="186" y="${y + 6.5}" width="${barW}" height="2.8" rx="1.4" fill="${T.trackBg}"/>
+        <rect x="186" y="${y + 6.5}" width="${f1(fillW)}" height="2.8" rx="1.4" fill="${color}"/>
       </g>`;
     })
     .join('');
 
-  // --- PANEL 2 (Middle: x=436, w=340, y=54, h=198) : Engineering Vitals ---
+  // --- COL 2 (424..790): Engineering Vitals (Monochrome + Subtle Tungsten Precision Bars) ---
   const vitals = [
     {
       label: 'YEARLY CONTRIBUTIONS',
       value: formatNumber(stats.totalContributions),
       detail: `${stats.totalCommits} COMMITS`,
-      pct: clamp(Math.log10(stats.totalContributions + 10) / Math.log10(350) * 88, 22, 95),
-      grad: 'tel-bar-ember',
-      spark: '#FF7A18',
+      pct: clamp((Math.log10(stats.totalContributions + 10) / Math.log10(350)) * 88, 22, 95),
+      isTungsten: true,
     },
     {
       label: 'PUBLIC REPOSITORIES',
       value: formatNumber(stats.publicRepoCount),
-      detail: `${stats.languageCount} LANGUAGES`,
+      detail: `${stats.languageCount} LANGS`,
       pct: clamp((stats.publicRepoCount / 16) * 100, 24, 94),
-      grad: 'tel-bar-violet',
-      spark: '#A855F7',
+      isTungsten: false,
     },
     {
       label: 'ACTIVE BUILD DAYS',
       value: `${stats.activeDays} DAYS`,
-      detail: `AVG ${stats.avgPerActiveDay.toFixed(1)}/DAY`,
+      detail: `${stats.avgPerActiveDay.toFixed(1)}/DAY`,
       pct: clamp((stats.activeDays / 90) * 100 + 18, 22, 95),
-      grad: 'tel-bar-cyan',
-      spark: '#22D3EE',
+      isTungsten: false,
     },
     {
       label: 'PEAK DAILY OUTPUT',
       value: `${stats.peakDay.count} MAX`,
       detail: `${stats.longestStreak}D STREAK`,
       pct: clamp((stats.peakDay.count / 20) * 100, 22, 95),
-      grad: 'tel-bar-gold',
-      spark: '#F59E0B',
+      isTungsten: true,
     },
   ];
 
-  const vitalsBarW = 308;
+  const vitalsX = col1End + 24; // 448
+  const vitalsRight = col2End - 24; // 766
+  const vitalsBarW = vitalsRight - vitalsX; // 318
+
   const vitalsSvg = vitals
     .map((v, idx) => {
-      const y = 98 + idx * 38;
+      const y = 96 + idx * 40;
       const fillW = (v.pct / 100) * vitalsBarW;
+      const gradId = v.isTungsten ? 'tel-bar-tungsten' : 'tel-bar-titanium';
+      const capColor = v.isTungsten ? T.vitalTungstenCap : T.vitalMetalCap;
+      const barY = y + 9;
+      const q25 = vitalsX + vitalsBarW * 0.25;
+      const q50 = vitalsX + vitalsBarW * 0.50;
+      const q75 = vitalsX + vitalsBarW * 0.75;
       return `
       <g>
-        <text x="452" y="${y}" fill="${P.textMuted}" font-size="9.0" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, Consolas, monospace">${escXml(v.label)}</text>
-        <text x="760" y="${y}" text-anchor="end" fill="${P.textPrimary}" font-size="11.4" font-weight="800" font-family="ui-monospace, Consolas, monospace">${escXml(v.value)}<tspan fill="${P.textMuted}" font-size="9.2" font-weight="600"> · ${escXml(v.detail)}</tspan></text>
-        <rect x="452" y="${y + 8}" width="${vitalsBarW}" height="7.5" rx="3.75" fill="${P.trackBg}"/>
-        <rect x="452" y="${y + 8}" width="${f1(fillW)}" height="7.5" rx="3.75" fill="url(#${v.grad})"/>
-        <circle cx="${f1(452 + fillW - 3)}" cy="${y + 11.75}" r="2.4" fill="#FFFFFF" opacity="0.88" class="live-pulse"/>
+        <text x="${vitalsX}" y="${y}" fill="${T.inkMuted}" font-size="8.6" font-weight="700" letter-spacing="0.95" font-family="${FONT_MONO}">${escXml(v.label)}</text>
+        <text x="${vitalsRight}" y="${y}" text-anchor="end" fill="${T.inkPrimary}" font-size="11.0" font-weight="700" font-family="${FONT_MONO}">${escXml(v.value)}<tspan fill="${T.inkMuted}" font-size="8.8" font-weight="600"> · ${escXml(v.detail)}</tspan></text>
+        <rect x="${vitalsX}" y="${barY}" width="${vitalsBarW}" height="6" rx="3" fill="${T.trackBg}"/>
+        <line x1="${f1(q25)}" y1="${barY}" x2="${f1(q25)}" y2="${barY + 6}" stroke="${T.trackTick}" stroke-width="0.8"/>
+        <line x1="${f1(q50)}" y1="${barY}" x2="${f1(q50)}" y2="${barY + 6}" stroke="${T.trackTick}" stroke-width="0.8"/>
+        <line x1="${f1(q75)}" y1="${barY}" x2="${f1(q75)}" y2="${barY + 6}" stroke="${T.trackTick}" stroke-width="0.8"/>
+        <rect x="${vitalsX}" y="${barY}" width="${f1(fillW)}" height="6" rx="3" fill="url(#${gradId})"/>
+        <rect x="${f1(vitalsX + fillW - 3)}" y="${barY + 0.75}" width="2.4" height="4.5" rx="1" fill="${capColor}" opacity="0.92"/>
       </g>`;
     })
     .join('');
 
-  // --- PANEL 3 (Right: x=792, w=380, y=54, h=198) : Live Mission Log (Top 4 Recent Repos) ---
+  // --- COL 3 (790..1200): Recent Mission Log (Top 4 Recently Pushed Public Repos) ---
+  const logX = col2End + 24; // 814
+  const logW = W - 28 - logX; // 358
+
   const missionRows = stats.recentRepos
     .map((repo, idx) => {
-      const y = 89 + idx * 38;
-      const dotColor = calibrateLangColor(repo.langName, repo.langColor, mode);
-      const isTop = idx === 0;
+      const y = 82 + idx * 40;
+      const isLead = idx === 0;
+      const isToday = repo.pushedLabel === 'TODAY';
+      const dotColor = isLead ? T.accent : T.gunmetal;
+      const badgeFill = isLead || isToday ? T.accentSoft : T.subRow;
+      const badgeStroke = isLead || isToday ? T.accentBorder : T.border;
+      const badgeText = isLead || isToday ? T.accent : T.inkMuted;
       return `
-      <g transform="translate(808, ${y})">
-        <rect x="0" y="0" width="348" height="31" rx="8.5" fill="${P.rowBg}" stroke="${P.rowStroke}" stroke-width="1"/>
-        <circle cx="15" cy="15.5" r="4" fill="${dotColor}"${isTop ? ' class="live-pulse"' : ''}/>
-        <text x="27" y="19.5" fill="${P.textPrimary}" font-size="11.6" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">${escXml(truncateText(repo.name, 24))}</text>
-        <text x="272" y="19" text-anchor="end" fill="${dotColor}" font-size="9.4" font-weight="700" font-family="ui-monospace, Consolas, monospace">${escXml(truncateText(repo.langName, 11))}</text>
-        <rect x="280" y="6.5" width="60" height="18" rx="9" fill="${P.badgeBg}"/>
-        <text x="310" y="18.6" text-anchor="middle" fill="${P.textMuted}" font-size="8.4" font-weight="700" letter-spacing="0.4" font-family="ui-monospace, Consolas, monospace">${escXml(repo.pushedLabel)}</text>
+      <g transform="translate(${logX}, ${y})">
+        <rect x="0" y="0" width="${logW}" height="33" rx="6" fill="${T.surface}" stroke="${T.border}" stroke-width="1"/>
+        <circle cx="14" cy="16.5" r="${isLead ? '3.2' : '2.6'}" fill="${dotColor}"${isLead ? ' class="live-pulse"' : ''}/>
+        <text x="26" y="20.4" fill="${T.inkPrimary}" font-size="11.1" font-weight="600" font-family="${FONT_SANS}">${escXml(truncateText(repo.name, 27))}</text>
+        <text x="278" y="20.0" text-anchor="end" fill="${T.inkSecondary}" font-size="9.0" font-weight="600" font-family="${FONT_MONO}">${escXml(truncateText(repo.langName, 11))}</text>
+        <rect x="286" y="7.5" width="64" height="18" rx="4" fill="${badgeFill}" stroke="${badgeStroke}" stroke-width="1"/>
+        <text x="318" y="19.3" text-anchor="middle" fill="${badgeText}" font-size="8.2" font-weight="700" letter-spacing="0.45" font-family="${FONT_MONO}">${escXml(repo.pushedLabel)}</text>
       </g>`;
     })
     .join('');
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W_CANVAS} ${H_CANVAS}" width="100%" role="img" aria-label="Live Holo-Telemetry, Language Spectrum and Recent Repositories for ${escXml(USERNAME)}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="03 Live Telemetry and Language Spectrum for ${escXml(USERNAME)}">
   <defs>
     <clipPath id="tel-clip">
-      <rect x="1" y="1" width="${W_CANVAS - 2}" height="${H_CANVAS - 2}" rx="18"/>
+      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14"/>
     </clipPath>
-    <linearGradient id="tel-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${P.bgStops[0]}"/>
-      <stop offset="52%" stop-color="${P.bgStops[1]}"/>
-      <stop offset="100%" stop-color="${P.bgStops[2]}"/>
-    </linearGradient>
-    <linearGradient id="tel-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="${P.borderStops[0]}" stop-opacity="0.78"/>
-      <stop offset="50%" stop-color="${P.borderStops[1]}" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="${P.borderStops[2]}" stop-opacity="0.78"/>
-    </linearGradient>
-    <radialGradient id="tel-orb-l" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${P.orbLeft[0]}" stop-opacity="${P.orbLeft[1]}"/>
-      <stop offset="100%" stop-color="${P.orbLeft[0]}" stop-opacity="0"/>
+    <radialGradient id="tel-vignette" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="${T.vignetteSpot}" stop-opacity="${T.vignetteOp}"/>
+      <stop offset="100%" stop-color="${T.chassisBg}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="tel-orb-r" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${P.orbRight[0]}" stop-opacity="${P.orbRight[1]}"/>
-      <stop offset="100%" stop-color="${P.orbRight[0]}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="tel-bar-ember" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF7A18"/>
-      <stop offset="100%" stop-color="#F43F5E"/>
+    <linearGradient id="tel-bar-tungsten" gradientUnits="userSpaceOnUse" x1="${vitalsX}" y1="0" x2="${vitalsRight}" y2="0">
+      <stop offset="0%" stop-color="${T.vitalTungstenFrom}"/>
+      <stop offset="100%" stop-color="${T.vitalTungstenTo}"/>
     </linearGradient>
-    <linearGradient id="tel-bar-violet" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#A855F7"/>
-      <stop offset="100%" stop-color="#6366F1"/>
-    </linearGradient>
-    <linearGradient id="tel-bar-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#06B6D4"/>
-      <stop offset="100%" stop-color="#22D3EE"/>
-    </linearGradient>
-    <linearGradient id="tel-bar-gold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F59E0B"/>
-      <stop offset="100%" stop-color="#EC4899"/>
+    <linearGradient id="tel-bar-titanium" gradientUnits="userSpaceOnUse" x1="${vitalsX}" y1="0" x2="${vitalsRight}" y2="0">
+      <stop offset="0%" stop-color="${T.vitalMetalFrom}"/>
+      <stop offset="100%" stop-color="${T.vitalMetalTo}"/>
     </linearGradient>
   </defs>
 
   <style>
-    @keyframes spinHalo {
+    @keyframes spinDial {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
     @keyframes livePulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.30; }
+      50% { opacity: 0.34; }
     }
-    @keyframes donutBreath {
-      0%, 100% { opacity: 0.94; }
-      50% { opacity: 1; }
-    }
-    .halo-spin { transform-origin: ${dcx}px ${dcy}px; animation: spinHalo 34s linear infinite; }
-    .live-pulse { animation: livePulse 2.3s ease-in-out infinite; }
-    .donut-breath { animation: donutBreath 4s ease-in-out infinite; }
+    .dial-spin { transform-origin: ${dcx}px ${dcy}px; animation: spinDial 48s linear infinite; }
+    .live-pulse { animation: livePulse 2.4s ease-in-out infinite; }
   </style>
 
   <g clip-path="url(#tel-clip)">
-    <rect x="0" y="0" width="${W_CANVAS}" height="${H_CANVAS}" fill="url(#tel-bg)"/>
-    <circle cx="155" cy="155" r="195" fill="url(#tel-orb-l)"/>
-    <circle cx="1010" cy="145" r="205" fill="url(#tel-orb-r)"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="${T.chassisBg}"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="url(#tel-vignette)"/>
 
-    <!-- Header Bar -->
+    ${buildUnifiedHeader(W, T, '03', 'LIVE TELEMETRY', 'GRAPHQL · LIVE SYNC')}
+
+    <!-- 1px Vertical Architectural Column Hairlines -->
+    <line x1="${col1End}" y1="40" x2="${col1End}" y2="${H - 1}" stroke="${T.border}" stroke-width="1"/>
+    <line x1="${col2End}" y1="40" x2="${col2End}" y2="${H - 1}" stroke="${T.border}" stroke-width="1"/>
+
+    <!-- Column 1: Language Spectrum Dial -->
     <g>
-      <circle cx="34" cy="24" r="4" fill="${P.liveDot}" class="live-pulse"/>
-      <text x="47" y="28" fill="${P.textPrimary}" font-size="11.4" font-weight="800" letter-spacing="1.2" font-family="ui-monospace, Consolas, monospace">LIVE HOLO-TELEMETRY<tspan fill="${P.textMuted}" font-weight="600"> // LANGUAGE SPECTRUM &amp; MISSION LOG</tspan></text>
+      <text x="28" y="63" fill="${T.inkMuted}" font-size="9.0" font-weight="700" letter-spacing="1.2" font-family="${FONT_MONO}">LANGUAGE SPECTRUM</text>
+      <text x="400" y="63" text-anchor="end" fill="${T.inkMuted}" font-size="8.6" font-weight="600" letter-spacing="0.7" font-family="${FONT_MONO}">${escXml(formatBytes(stats.totalLangBytes))} INDEXED</text>
 
-      <rect x="942" y="12" width="230" height="24" rx="12" fill="${P.pillBg}" stroke="${P.pillStroke}" stroke-width="1"/>
-      <circle cx="957" cy="24" r="3.4" fill="${P.syncDot}" class="live-pulse"/>
-      <text x="968" y="27.5" fill="${P.textSecondary}" font-size="9.4" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">GRAPHQL · ${escXml(stats.syncedLabel.slice(0, 16))}</text>
-      <line x1="28" y1="43" x2="1172" y2="43" stroke="${P.divider}" stroke-width="1"/>
-    </g>
-
-    <!-- Panel 1: Language Spectrum -->
-    <g>
-      <rect x="28" y="54" width="392" height="198" rx="13" fill="${P.panelBg}" stroke="${P.panelStroke}" stroke-width="1"/>
-      <text x="44" y="75" fill="${P.textMuted}" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">LANGUAGE SPECTRUM</text>
-      <text x="404" y="75" text-anchor="end" fill="${P.textMuted}" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">${escXml(formatBytes(stats.totalLangBytes))} INDEXED</text>
-
-      <!-- Animated Multi-Ring Holo Donut -->
-      <circle cx="${dcx}" cy="${dcy}" r="61" fill="none" stroke="${P.donutHalo}" stroke-width="1.15" stroke-dasharray="12 6 3 6" class="halo-spin"/>
-      <circle cx="${dcx}" cy="${dcy}" r="${donutR}" fill="none" stroke="${P.donutRingBg}" stroke-width="11.5"/>
-      <g class="donut-breath">
+      <!-- Precision Segmented Donut Dial -->
+      <circle cx="${dcx}" cy="${dcy}" r="62.5" fill="none" stroke="${T.donutCompass}" stroke-width="1" stroke-dasharray="1.5 6" class="dial-spin"/>
+      <circle cx="${dcx}" cy="${dcy}" r="${donutR}" fill="none" stroke="${T.donutRingBg}" stroke-width="10.5"/>
+      <g>
       ${donutSegments}
       </g>
-      <circle cx="${dcx}" cy="${dcy}" r="34" fill="${P.donutCore}" fill-opacity="0.75"/>
+      <circle cx="${dcx}" cy="${dcy}" r="34.5" fill="${T.donutCore}"/>
       <g>${innerTicks.join('')}</g>
-      <text x="${dcx}" y="${dcy + 2}" text-anchor="middle" fill="${P.textPrimary}" font-size="16.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">${primaryLang.pct.toFixed(1)}%</text>
-      <text x="${dcx}" y="${dcy + 16}" text-anchor="middle" fill="${primaryLangColor}" font-size="8.0" font-weight="800" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">${escXml(truncateText(primaryLang.name.toUpperCase(), 11))}</text>
+      <text x="${dcx}" y="${dcy - 0.5}" text-anchor="middle" fill="${T.inkPrimary}" font-size="17.2" font-weight="800" letter-spacing="-0.3" font-family="${FONT_SANS}">${primaryLang.pct.toFixed(1)}%</text>
+      <text x="${dcx}" y="${dcy + 12.5}" text-anchor="middle" fill="${T.accent}" font-size="7.8" font-weight="700" letter-spacing="0.9" font-family="${FONT_MONO}">${escXml(truncateText(primaryLang.name.toUpperCase(), 11))}</text>
 
-      <!-- Top 5 Languages Breakdown -->
+      <!-- Tabular Top-5 Legend -->
       ${langRows}
     </g>
 
-    <!-- Panel 2: Engineering Vitals -->
+    <!-- Column 2: Engineering Vitals -->
     <g>
-      <rect x="436" y="54" width="340" height="198" rx="13" fill="${P.panelBg}" stroke="${P.panelStroke}" stroke-width="1"/>
-      <text x="452" y="75" fill="${P.textMuted}" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">ENGINEERING VITALS</text>
-      <text x="760" y="75" text-anchor="end" fill="${P.textMuted}" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">52W LIVE</text>
+      <text x="${vitalsX}" y="63" fill="${T.inkMuted}" font-size="9.0" font-weight="700" letter-spacing="1.2" font-family="${FONT_MONO}">ENGINEERING VITALS</text>
+      <text x="${vitalsRight}" y="63" text-anchor="end" fill="${T.inkMuted}" font-size="8.6" font-weight="600" letter-spacing="0.7" font-family="${FONT_MONO}">52W WINDOW</text>
       ${vitalsSvg}
     </g>
 
-    <!-- Panel 3: Live Mission Log -->
+    <!-- Column 3: Recent Mission Log -->
     <g>
-      <rect x="792" y="54" width="380" height="198" rx="13" fill="${P.panelBg}" stroke="${P.panelStroke}" stroke-width="1"/>
-      <text x="808" y="75" fill="${P.textMuted}" font-size="9.4" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">LIVE MISSION LOG</text>
-      <text x="1156" y="75" text-anchor="end" fill="${P.textMuted}" font-size="9.0" font-weight="700" letter-spacing="0.6" font-family="ui-monospace, Consolas, monospace">RECENT PUBLIC REPOS</text>
+      <text x="${logX}" y="63" fill="${T.inkMuted}" font-size="9.0" font-weight="700" letter-spacing="1.2" font-family="${FONT_MONO}">RECENT MISSION LOG</text>
+      <text x="${W - 28}" y="63" text-anchor="end" fill="${T.inkMuted}" font-size="8.6" font-weight="600" letter-spacing="0.7" font-family="${FONT_MONO}">PUBLIC REPOS</text>
       ${missionRows}
     </g>
+
+    ${buildCornerFiducials(W, H, T.fiducial)}
   </g>
 
-  <rect x="1" y="1" width="${W_CANVAS - 2}" height="${H_CANVAS - 2}" rx="18" fill="none" stroke="url(#tel-border)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="${T.border}" stroke-width="1"/>
 </svg>`;
 
   validateSvgXml(svg, `telemetry-${mode}.svg`);
@@ -1388,45 +1358,35 @@ function buildTelemetrySvg(stats, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// INITIAL FALLBACK SNAKE SVG (Seeded ONLY when snake-*.svg does not exist yet;
-// Platane/snk/svg-only@v3 overwrites these directly on GitHub Actions run!)
+// SEED SNAKE SVG (Obsidian & Molten Tungsten — overwritten by Platane/snk in Actions)
 // ---------------------------------------------------------------------------
 
 function buildSeedSnakeSvg(stats, mode) {
-  const isDark = mode === 'dark';
-  const W_CANVAS = 1200;
-  const H_CANVAS = 172;
-  const dotColors = isDark
-    ? ['#161b22', '#4c1d95', '#9333ea', '#ec4899', '#22d3ee']
-    : ['#ebedf0', '#ddd6fe', '#a855f7', '#ec4899', '#0284c7'];
-  const snakeColor = isDark ? '#FF7A18' : '#EA580C';
-  const snakeHead = isDark ? '#FFB703' : '#F97316';
-  const bg = isDark ? '#080811' : '#FAF9FF';
-  const border = isDark ? 'rgba(167,139,250,0.34)' : 'rgba(124,58,237,0.28)';
-  const labelColor = isDark ? '#94A3B8' : '#475569';
-
+  const T = STUDIO_TOKENS[mode];
+  const W = 1200;
+  const H = 172;
   const weeks = stats.weeks;
   const numWeeks = Math.max(weeks.length, 52);
   const cell = 19.6;
   const size = 14.4;
   const gridW = numWeeks * cell;
-  const startX = (W_CANVAS - gridW) / 2;
-  const startY = 26;
+  const startX = (W - gridW) / 2;
+  const startY = 28;
   const peak = Math.max(stats.peakDay.count, 1);
 
   const cells = [];
   for (let c = 0; c < weeks.length; c++) {
     for (const d of weeks[c].contributionDays || []) {
-      const tier = getContributionTier(d.contributionCount, peak);
+      const tier = getContributionTier(d.contributionCount, peak, false);
       const x = startX + c * cell;
       const y = startY + d.weekday * cell;
       cells.push(
-        `<rect x="${f1(x)}" y="${f1(y)}" width="${size}" height="${size}" rx="3.2" fill="${dotColors[tier]}"/>`
+        `<rect x="${f1(x)}" y="${f1(y)}" width="${size}" height="${size}" rx="3" fill="${T.snakeDots[tier]}"/>`
       );
     }
   }
 
-  // Serpentine path across the 53x7 matrix for initial CSS/SMIL animated snake preview
+  // Serpentine path across the 53x7 matrix for animated seed preview
   const pathPts = [];
   for (let r = 0; r < 7; r++) {
     const y = startY + r * cell + size / 2;
@@ -1443,21 +1403,31 @@ function buildSeedSnakeSvg(stats, mode) {
   const segments = [0, 1, 2, 3, 4]
     .map((idx) => {
       const delay = (idx * 0.13).toFixed(2);
-      const r = idx === 0 ? 6.8 : Math.max(4.0, 6.2 - idx * 0.5);
-      const fill = idx === 0 ? snakeHead : snakeColor;
-      const op = (1 - idx * 0.13).toFixed(2);
-      return `<circle r="${r}" fill="${fill}" opacity="${op}"><animateMotion dur="22s" begin="-${delay}s" repeatCount="indefinite" path="${snakePathD}"/></circle>`;
+      const r = idx === 0 ? 6.5 : Math.max(3.8, 6.0 - idx * 0.52);
+      const fill = idx === 0 ? T.snakeHead : T.snakeBody;
+      const strokeAttr = idx === 0 ? ` stroke="${T.snakeHeadStroke}" stroke-width="1.2"` : '';
+      const op = (1 - idx * 0.14).toFixed(2);
+      return `<circle r="${r}" fill="${fill}"${strokeAttr} opacity="${op}"><animateMotion dur="22s" begin="-${delay}s" repeatCount="indefinite" path="${snakePathD}"/></circle>`;
     })
     .join('\n    ');
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W_CANVAS} ${H_CANVAS}" width="100%" role="img" aria-label="Animated Contribution Matrix Snake for ${escXml(USERNAME)}">
-  <rect x="1" y="1" width="${W_CANVAS - 2}" height="${H_CANVAS - 2}" rx="16" fill="${bg}" stroke="${border}" stroke-width="1.2"/>
-  <g>${cells.join('')}</g>
-  <g>
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="06 Contribution Matrix Snake for ${escXml(USERNAME)}">
+  <defs>
+    <clipPath id="snk-clip">
+      <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#snk-clip)">
+    <rect x="0" y="0" width="${W}" height="${H}" fill="${T.chassisBg}"/>
+    <text x="${f1(startX)}" y="18" fill="${T.inkMuted}" font-size="8.6" font-weight="700" letter-spacing="1.2" font-family="${FONT_MONO}"><tspan fill="${T.accent}">06</tspan> // CONTRIBUTION MATRIX SNAKE</text>
+    <text x="${f1(startX + gridW - 4)}" y="18" text-anchor="end" fill="${T.inkMuted}" font-size="8.4" font-weight="600" letter-spacing="0.9" font-family="${FONT_MONO}">SYNCED ${escXml(stats.syncedLabel.slice(0, 10))}</text>
+    <g>${cells.join('')}</g>
+    <g>
     ${segments}
+    </g>
+    ${buildCornerFiducials(W, H, T.fiducial)}
   </g>
-  <text x="${f1(startX)}" y="16" fill="${labelColor}" font-size="8.6" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, Consolas, monospace">CONTRIBUTION MATRIX SNAKE // LIVE 52-WEEK GRAPH</text>
-  <text x="${f1(startX + gridW - 4)}" y="16" text-anchor="end" fill="${labelColor}" font-size="8.4" font-weight="600" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">SYNCED ${escXml(stats.syncedLabel.slice(0, 10))}</text>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="14" fill="none" stroke="${T.border}" stroke-width="1"/>
 </svg>`;
 
   validateSvgXml(svg, `snake-${mode}.svg`);
@@ -1482,8 +1452,8 @@ async function main() {
     ['telemetry-light.svg', buildTelemetrySvg(stats, 'light')],
   ];
 
-  // Seed initial snake SVGs ONLY if missing (so local preview & pre-Action push have zero broken images,
-  // while Platane/snk/svg-only@v3 owns live snake updates in GitHub Actions)
+  // Seed snake SVGs ONLY if absent or explicitly forced via --force-snake
+  // (Platane/snk/svg-only@v3 overwrites snake-{dark,light}.svg on GitHub Actions runs)
   const seedSnake = process.argv.includes('--force-snake');
   for (const mode of ['dark', 'light']) {
     const snakeFile = `snake-${mode}.svg`;

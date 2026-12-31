@@ -1,20 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 40" width="154" height="40" role="img" aria-label="EMAIL ME">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#059669"/>
-      <stop offset="100%" stop-color="#22D3EE"/>
-    </linearGradient>
-    <linearGradient id="b" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#059669" stop-opacity="0.35"/>
-      <stop offset="50%" stop-color="rgba(15,23,42,0.15)"/>
-      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.35"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="152" height="38" rx="19" fill="#FFFFFF" stroke="url(#b)" stroke-width="1.25"/>
-  <circle cx="21" cy="20" r="12" fill="url(#g)"/>
-  <g transform="translate(13, 12) scale(0.67)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 6l10 7 10-7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 42" width="156" height="42" role="img" aria-label="EMAIL — gmail.com">
+  <rect x="0.75" y="0.75" width="154.5" height="40.5" rx="10" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
+  <line x1="12" y1="1.75" x2="144" y2="1.75" stroke="rgba(255,255,255,0.95)" stroke-width="1" stroke-linecap="round"/>
+  <rect x="9" y="9" width="24" height="24" rx="6" fill="#F1F3F7" stroke="#E1E5ED" stroke-width="1"/>
+  <g transform="translate(13.5, 13.5) scale(0.625)" fill="none" stroke="#1E2430" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.8" y="4.8" width="18.4" height="14.4" rx="2.8"/><path d="M3.2 6.4L12 13l8.8-6.6"/>
   </g>
-  <text x="40" y="17.5" fill="#0F172A" font-size="10.8" font-weight="800" letter-spacing="0.35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">EMAIL ME</text>
-  <text x="40" y="30.5" fill="#475569" font-size="9.2" font-weight="600" font-family="ui-monospace, Consolas, monospace">gmail.com</text>
+  <text x="41" y="18.8" fill="#0E1014" font-size="10.2" font-weight="800" letter-spacing="0.65" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">EMAIL</text>
+  <text x="41" y="31.5" fill="#6B7280" font-size="8.8" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', Consolas, Menlo, monospace">gmail.com</text>
+  <circle cx="144" cy="11.5" r="1.6" fill="#B8C0CE" fill-opacity="0.7"/>
 </svg>
