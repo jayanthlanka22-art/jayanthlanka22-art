@@ -113,13 +113,13 @@
       
       <g>
         <text x="448" y="96" fill="#6B7280" font-size="8.6" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace">YEARLY CONTRIBUTIONS</text>
-        <text x="766" y="96" text-anchor="end" fill="#0E1014" font-size="11.0" font-weight="700" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace">98<tspan fill="#6B7280" font-size="8.8" font-weight="600"> · 86 COMMITS</tspan></text>
+        <text x="766" y="96" text-anchor="end" fill="#0E1014" font-size="11.0" font-weight="700" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace">99<tspan fill="#6B7280" font-size="8.8" font-weight="600"> · 87 COMMITS</tspan></text>
         <rect x="448" y="105" width="318" height="6" rx="3" fill="#EAECEF"/>
         <line x1="527.5" y1="105" x2="527.5" y2="111" stroke="rgba(14,16,20,0.09)" stroke-width="0.8"/>
         <line x1="607.0" y1="105" x2="607.0" y2="111" stroke="rgba(14,16,20,0.09)" stroke-width="0.8"/>
         <line x1="686.5" y1="105" x2="686.5" y2="111" stroke="rgba(14,16,20,0.09)" stroke-width="0.8"/>
-        <rect x="448" y="105" width="223.7" height="6" rx="3" fill="url(#tel-bar-tungsten)"/>
-        <rect x="668.7" y="105.75" width="2.4" height="4.5" rx="1" fill="#B83A04" opacity="0.92"/>
+        <rect x="448" y="105" width="224.1" height="6" rx="3" fill="url(#tel-bar-tungsten)"/>
+        <rect x="669.1" y="105.75" width="2.4" height="4.5" rx="1" fill="#B83A04" opacity="0.92"/>
       </g>
       <g>
         <text x="448" y="136" fill="#6B7280" font-size="8.6" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace">PUBLIC REPOSITORIES</text>
