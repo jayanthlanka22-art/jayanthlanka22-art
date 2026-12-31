@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 40" width="154" height="40" role="img" aria-label="X / TWITTER">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A855F7"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="152" height="38" rx="20" fill="#FFFFFF" stroke="rgba(15,23,42,0.15)" stroke-width="1.2"/>
+  <circle cx="21" cy="20" r="12" fill="url(#g)"/>
+  <g transform="translate(13, 12) scale(0.67)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4l16 16M20 4L4 20"/>
+  </g>
+  <text x="40" y="17.5" fill="#0F172A" font-size="10.8" font-weight="800" letter-spacing="0.35" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">X / TWITTER</text>
+  <text x="40" y="30.5" fill="#475569" font-size="9.2" font-weight="600" font-family="ui-monospace, Consolas, monospace">@Kazuya_lanka</text>
+</svg>

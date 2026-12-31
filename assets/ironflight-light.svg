@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 292" width="100%" role="img" aria-label="IronFlight64 v15.3 Flagship Android 3D Vulkan Game Spotlight">
+  <defs>
+    <clipPath id="if-clip">
+      <rect x="1" y="1" width="1198" height="290" rx="18"/>
+    </clipPath>
+    <linearGradient id="if-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9F5"/>
+      <stop offset="55%" stop-color="#FEF2F2"/>
+      <stop offset="100%" stop-color="#F3F0FF"/>
+    </linearGradient>
+    <linearGradient id="if-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF7A18" stop-opacity="0.78"/>
+      <stop offset="50%" stop-color="#F43F5E" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.78"/>
+    </linearGradient>
+    <linearGradient id="if-title" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFB703"/>
+      <stop offset="48%" stop-color="#FF5E3A"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="35%" stop-color="#06B6D4" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#FF5E3A" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FF5E3A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ember-wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5E3A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#FF5E3A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyan-wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="reactor-blur" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes corePulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    .ring-cw { transform-origin: 1018px 144px; animation: spinCW 24s linear infinite; }
+    .ring-ccw { transform-origin: 1018px 144px; animation: spinCCW 16s linear infinite; }
+    .core-pulse { animation: corePulse 3s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#if-clip)">
+    <rect x="0" y="0" width="1200" height="292" fill="url(#if-bg)"/>
+    <circle cx="260" cy="70" r="230" fill="url(#ember-wash)"/>
+    <circle cx="1018" cy="144" r="205" fill="url(#cyan-wash)"/>
+
+    <line x1="840" y1="144" x2="1192" y2="144" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.20" stroke-dasharray="4 6"/>
+    <line x1="1018" y1="16" x2="1018" y2="274" stroke="#38BDF8" stroke-width="0.7" stroke-opacity="0.20" stroke-dasharray="4 6"/>
+
+    <!-- Top Badge Row (tight, symmetrical padding) -->
+    <g transform="translate(48, 28)">
+      <rect x="0" y="0" width="232" height="25" rx="12.5" fill="rgba(15,23,42,0.05)" stroke="rgba(234,88,12,0.28)" stroke-width="1"/>
+      <circle cx="14" cy="12.5" r="3.6" fill="#FF7A18"/>
+      <text x="25" y="16" fill="#FF7A18" font-size="10.2" font-weight="800" letter-spacing="1.05" font-family="ui-monospace, Consolas, monospace">FLAGSHIP 3D BUILD · v15.3</text>
+
+      <rect x="244" y="0" width="172" height="25" rx="12.5" fill="rgba(15,23,42,0.05)" stroke="rgba(234,88,12,0.22)" stroke-width="1"/>
+      <text x="330" y="16" text-anchor="middle" fill="#475569" font-size="10" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, Consolas, monospace">PRIVATE REPO TEASER</text>
+    </g>
+
+    <!-- Title + Description -->
+    <text x="48" y="100" fill="#0F172A" font-size="40" font-weight="900" letter-spacing="-0.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">IRONFLIGHT<tspan fill="url(#if-title)">64</tspan><tspan dx="16" fill="#475569" font-size="13" font-weight="700" letter-spacing="0.8" font-family="ui-monospace, Consolas, monospace">arm64-v8a · ANDROID NATIVE</tspan></text>
+
+    <text x="48" y="129" fill="#334155" font-size="15.5" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Native 3D aerial combat engine in Kotlin, Google Filament 1.82 Vulkan &amp; custom Blender PBR.</text>
+    <text x="48" y="150" fill="#475569" font-size="12.5" font-weight="600" font-family="ui-monospace, Consolas, monospace">ACES Filmic Tone Mapping · HDR Bloom · Zero-GC Entity Pools · ~2ms Median GPU</text>
+
+    <!-- 4 Stat Pills -->
+    <g transform="translate(48, 168)">
+  <rect x="0" y="0" width="174" height="62" rx="12" fill="rgba(255,255,255,0.88)" stroke="rgba(234,88,12,0.22)" stroke-width="1"/>
+  <rect x="0" y="12" width="3.5" height="38" rx="1.8" fill="#FF7A18"/>
+  <text x="16" y="30" fill="#0F172A" font-size="20" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">61</text>
+  <text x="16" y="49" fill="#475569" font-size="9.5" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">STUDIO .GLB PBR ASSETS</text>
+</g>
+<g transform="translate(234, 168)">
+  <rect x="0" y="0" width="174" height="62" rx="12" fill="rgba(255,255,255,0.88)" stroke="rgba(234,88,12,0.22)" stroke-width="1"/>
+  <rect x="0" y="12" width="3.5" height="38" rx="1.8" fill="#22D3EE"/>
+  <text x="16" y="30" fill="#0F172A" font-size="20" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">120 Hz</text>
+  <text x="16" y="49" fill="#475569" font-size="9.5" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">VULKAN + ACES BLOOM</text>
+</g>
+<g transform="translate(420, 168)">
+  <rect x="0" y="0" width="174" height="62" rx="12" fill="rgba(255,255,255,0.88)" stroke="rgba(234,88,12,0.22)" stroke-width="1"/>
+  <rect x="0" y="12" width="3.5" height="38" rx="1.8" fill="#F43F5E"/>
+  <text x="16" y="30" fill="#0F172A" font-size="20" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">6 SUITS</text>
+  <text x="16" y="49" fill="#475569" font-size="9.5" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">ARTICULATED GLTF RIGS</text>
+</g>
+<g transform="translate(606, 168)">
+  <rect x="0" y="0" width="174" height="62" rx="12" fill="rgba(255,255,255,0.88)" stroke="rgba(234,88,12,0.22)" stroke-width="1"/>
+  <rect x="0" y="12" width="3.5" height="38" rx="1.8" fill="#A855F7"/>
+  <text x="16" y="30" fill="#0F172A" font-size="20" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">5 BIOMES</text>
+  <text x="16" y="49" fill="#475569" font-size="9.5" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, Consolas, monospace">MULTI-PHASE BOSSES</text>
+</g>
+
+    <!-- Bottom Pipeline Strip -->
+    <text x="48" y="264" fill="#334155" font-size="11.4" font-weight="600" letter-spacing="0.4" font-family="ui-monospace, Consolas, monospace">PIPELINE // Blender Cycles Baking (ORM · Normal · Emissive) → gltfio Rigs → 120 Hz Choreographer</text>
+
+    <!-- Right Animated Arc-Core and Flight HUD Reticle -->
+    <g>
+      <circle cx="1018" cy="144" r="126" fill="url(#core-glow)" class="core-pulse"/>
+
+      <g class="ring-cw">
+        <line x1="1116.0" y1="144.0" x2="1130.0" y2="144.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="1120.4" y1="162.1" x2="1128.3" y2="163.4" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1115.7" y1="179.6" x2="1123.2" y2="182.3" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1102.9" y1="193.0" x2="1115.0" y2="200.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="1097.7" y1="210.8" x2="1103.8" y2="216.0" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1084.8" y1="223.7" x2="1090.0" y2="229.8" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1067.0" y1="228.9" x2="1074.0" y2="241.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="1053.6" y1="241.7" x2="1056.3" y2="249.2" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1036.1" y1="246.4" x2="1037.4" y2="254.3" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1018.0" y1="242.0" x2="1018.0" y2="256.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="999.9" y1="246.4" x2="998.6" y2="254.3" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="982.4" y1="241.7" x2="979.7" y2="249.2" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="969.0" y1="228.9" x2="962.0" y2="241.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="951.2" y1="223.7" x2="946.0" y2="229.8" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="938.3" y1="210.8" x2="932.2" y2="216.0" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="933.1" y1="193.0" x2="921.0" y2="200.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="920.3" y1="179.6" x2="912.8" y2="182.3" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="915.6" y1="162.1" x2="907.7" y2="163.4" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="920.0" y1="144.0" x2="906.0" y2="144.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="915.6" y1="125.9" x2="907.7" y2="124.6" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="920.3" y1="108.4" x2="912.8" y2="105.7" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="933.1" y1="95.0" x2="921.0" y2="88.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="938.3" y1="77.2" x2="932.2" y2="72.0" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="951.2" y1="64.3" x2="946.0" y2="58.2" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="969.0" y1="59.1" x2="962.0" y2="47.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="982.4" y1="46.3" x2="979.7" y2="38.8" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="999.9" y1="41.6" x2="998.6" y2="33.7" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1018.0" y1="46.0" x2="1018.0" y2="32.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="1036.1" y1="41.6" x2="1037.4" y2="33.7" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1053.6" y1="46.3" x2="1056.3" y2="38.8" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1067.0" y1="59.1" x2="1074.0" y2="47.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="1084.8" y1="64.3" x2="1090.0" y2="58.2" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1097.7" y1="77.2" x2="1103.8" y2="72.0" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1102.9" y1="95.0" x2="1115.0" y2="88.0" stroke="#FF7A18" stroke-width="1.5" stroke-opacity="0.80"/>
+<line x1="1115.7" y1="108.4" x2="1123.2" y2="105.7" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+<line x1="1120.4" y1="125.9" x2="1128.3" y2="124.6" stroke="#6366F1" stroke-width="1.5" stroke-opacity="0.38"/>
+        <circle cx="1018" cy="144" r="91" fill="none" stroke="#FF7A18" stroke-width="2" stroke-opacity="0.76" stroke-dasharray="46 24 14 28"/>
+      </g>
+
+      <g class="ring-ccw">
+        <circle cx="1018" cy="144" r="72" fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-opacity="0.84" stroke-dasharray="30 18 8 18"/>
+        <circle cx="1018" cy="144" r="62" fill="none" stroke="#F43F5E" stroke-width="1.2" stroke-opacity="0.58" stroke-dasharray="6 10"/>
+      </g>
+
+      <g class="ring-cw" filter="url(#reactor-blur)">
+        <polygon points="1052.9,147.1 1068.8,148.4 1062.2,169.5 1048.3,161.5" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="1044.4,167.0 1056.5,177.5 1038.7,190.6 1032.2,176.0" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="1025.9,178.1 1029.5,193.7 1007.4,193.9 1010.7,178.2" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="1004.3,176.2 998.1,190.9 980.1,178.1 992.0,167.4" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="988.0,162.0 974.3,170.3 967.3,149.3 983.2,147.7" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="983.1,140.9 967.2,139.6 973.8,118.5 987.7,126.5" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="991.6,121.0 979.5,110.5 997.3,97.4 1003.8,112.0" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="1010.1,109.9 1006.5,94.3 1028.6,94.1 1025.3,109.8" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="1031.7,111.8 1037.9,97.1 1055.9,109.9 1044.0,120.6" fill="#38BDF8" fill-opacity="0.86"/>
+<polygon points="1048.0,126.0 1061.7,117.7 1068.7,138.7 1052.8,140.3" fill="#38BDF8" fill-opacity="0.86"/>
+      </g>
+
+      <circle cx="1018" cy="144" r="25" fill="#0B192C" stroke="#38BDF8" stroke-width="2.5"/>
+      <circle cx="1018" cy="144" r="15" fill="#38BDF8" class="core-pulse" filter="url(#reactor-blur)"/>
+      <circle cx="1018" cy="144" r="7.5" fill="#FFFFFF"/>
+
+      <path d="M 888 38 L 874 38 L 874 52 M 1148 38 L 1162 38 L 1162 52 M 888 248 L 874 248 L 874 234 M 1148 248 L 1162 248 L 1162 234" fill="none" stroke="#FF7A18" stroke-width="2" stroke-opacity="0.68" stroke-linecap="round"/>
+
+      <text x="1018" y="275" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700" letter-spacing="1.6" font-family="ui-monospace, Consolas, monospace">VULKAN PBR · LOCK-ON READY</text>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="290" rx="18" fill="none" stroke="url(#if-border)" stroke-width="1.5"/>
+</svg>

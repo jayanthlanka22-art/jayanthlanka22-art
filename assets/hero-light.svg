@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="100%" role="img" aria-label="Jayanth Lanka — Creative 3D Artist, Game Developer and Full-Stack Engineer">
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="1" y="1" width="1198" height="378" rx="20"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF9FF"/>
+      <stop offset="52%" stop-color="#F0ECFF"/>
+      <stop offset="100%" stop-color="#EAF5FF"/>
+    </linearGradient>
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EA580C" stop-opacity="0.80"/>
+      <stop offset="50%" stop-color="#7C3AED" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="name-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF7A18"/>
+      <stop offset="35%" stop-color="#FF2E63"/>
+      <stop offset="72%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="orb-ember" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF5E3A" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#EC4899" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FF5E3A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.15"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.13"/>
+      <stop offset="65%" stop-color="#22D3EE" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F0ECFF" stop-opacity="0.96"/>
+      <stop offset="40%" stop-color="#F0ECFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F0ECFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <path id="orbit-path" d="M 830 261 A 160 47 -18 1 0 1134 163 A 160 47 -18 1 0 830 261"/>
+  </defs>
+
+  <style>
+    @keyframes floatSculpt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    @keyframes dashOrbit {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -120; }
+    }
+    @keyframes dashOrbitRev {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 160; }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .sculpt-float { animation: floatSculpt 5.5s ease-in-out infinite; }
+    .glow-pulse { animation: pulseGlow 4.2s ease-in-out infinite; }
+    .orbit-flow { animation: dashOrbit 7s linear infinite; }
+    .orbit-flow-rev { animation: dashOrbitRev 11s linear infinite; }
+    .live-dot { animation: blinkDot 2.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#hero-clip)">
+    <rect x="0" y="0" width="1200" height="380" fill="url(#bg-grad)"/>
+
+    <!-- Volumetric Studio Lighting -->
+    <circle cx="982" cy="212" r="240" fill="url(#orb-violet)" class="glow-pulse"/>
+    <circle cx="874" cy="142" r="185" fill="url(#orb-ember)" class="glow-pulse"/>
+    <circle cx="1078" cy="264" r="180" fill="url(#orb-cyan)"/>
+    <circle cx="185" cy="95" r="215" fill="url(#orb-ember)"/>
+
+    <!-- 3D Perspective Viewport Floor Grid -->
+    <g><line x1="888.0" y1="232.0" x2="-344.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="-232.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="-120.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="-8.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="104.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="216.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="328.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="440.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="552.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="664.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="776.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="888.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1000.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1112.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1224.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1336.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1448.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1560.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1672.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1784.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="1896.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="2008.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="2120.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="2232.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="888.0" y1="232.0" x2="2344.0" y2="390" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.10"/>
+<line x1="0" y1="234.5" x2="1200" y2="234.5" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.032"/>
+<line x1="0" y1="241.2" x2="1200" y2="241.2" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.036"/>
+<line x1="0" y1="251.4" x2="1200" y2="251.4" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.043"/>
+<line x1="0" y1="265.0" x2="1200" y2="265.0" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.052"/>
+<line x1="0" y1="281.9" x2="1200" y2="281.9" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.064"/>
+<line x1="0" y1="301.9" x2="1200" y2="301.9" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.077"/>
+<line x1="0" y1="325.0" x2="1200" y2="325.0" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.093"/>
+<line x1="0" y1="351.0" x2="1200" y2="351.0" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.110"/>
+<line x1="0" y1="380.0" x2="1200" y2="380.0" stroke="#6366F1" stroke-width="0.85" stroke-opacity="0.130"/></g>
+    <rect x="0" y="220" width="1200" height="65" fill="url(#floor-fade)"/>
+
+    <!-- Top Blender Viewport Chrome Bar -->
+    <rect x="0" y="0" width="1200" height="44" fill="rgba(15,23,42,0.045)"/>
+    <line x1="0" y1="44" x2="1200" y2="44" stroke="rgba(15,23,42,0.10)" stroke-width="1"/>
+    <circle cx="28" cy="22" r="5.2" fill="#FF5F56"/>
+    <circle cx="47" cy="22" r="5.2" fill="#FFBD2E"/>
+    <circle cx="66" cy="22" r="5.2" fill="#27C93F"/>
+    <text x="90" y="26" fill="#475569" font-size="11.5" font-weight="700" letter-spacing="1.4" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">STUDIO VIEWPORT // CYCLES PBR · ACES FILMIC · 120 HZ</text>
+
+    <!-- Live Status Pill (balanced padding) -->
+    <g transform="translate(982, 10)">
+      <rect x="0" y="0" width="192" height="24" rx="12" fill="rgba(15,23,42,0.055)" stroke="rgba(79,70,229,0.20)" stroke-width="1"/>
+      <circle cx="15" cy="12" r="3.8" fill="#10B981" class="live-dot"/>
+      <text x="27" y="15.8" fill="#334155" font-size="10.2" font-weight="700" letter-spacing="0.9" font-family="ui-monospace, Consolas, monospace">OPEN TO INTERNSHIPS</text>
+    </g>
+
+    <!-- Left Editorial Identity Block -->
+    <g transform="translate(54, 82)">
+      <rect x="0" y="0" width="276" height="27" rx="13.5" fill="rgba(15,23,42,0.055)" stroke="url(#border-grad)" stroke-width="1"/>
+      <text x="138" y="17.5" text-anchor="middle" fill="#334155" font-size="10.8" font-weight="800" letter-spacing="1.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">3D ARTIST · GAME DEV · FULL-STACK</text>
+
+      <text x="0" y="96" fill="#0F172A" font-size="64" font-weight="900" letter-spacing="-1.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, sans-serif">JAYANTH <tspan fill="url(#name-grad)">LANKA</tspan></text>
+
+      <rect x="2" y="114" width="168" height="4" rx="2" fill="url(#name-grad)"/>
+
+      <text x="0" y="150" fill="#334155" font-size="18.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Real-time 3D worlds, Blender PBR pipelines &amp; full-stack software.</text>
+      <text x="0" y="178" fill="#475569" font-size="14" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Final-Year ECE Engineer @ BVCITS · Native Vulkan 3D games, shaders &amp; web apps.</text>
+    </g>
+
+    <!-- Craft Chips -->
+    <g transform="translate(54, 298)">
+  <rect x="0" y="0" width="124" height="32" rx="16" fill="rgba(15,23,42,0.055)" stroke="rgba(79,70,229,0.20)" stroke-width="1"/>
+  <circle cx="15" cy="16" r="3.6" fill="#FF7A18"/>
+  <text x="26" y="20" fill="#334155" font-size="10.8" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">BLENDER PBR</text>
+</g>
+<g transform="translate(188, 298)">
+  <rect x="0" y="0" width="166" height="32" rx="16" fill="rgba(15,23,42,0.055)" stroke="rgba(79,70,229,0.20)" stroke-width="1"/>
+  <circle cx="15" cy="16" r="3.6" fill="#F43F5E"/>
+  <text x="26" y="20" fill="#334155" font-size="10.8" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">VULKAN · FILAMENT</text>
+</g>
+<g transform="translate(364, 298)">
+  <rect x="0" y="0" width="142" height="32" rx="16" fill="rgba(15,23,42,0.055)" stroke="rgba(79,70,229,0.20)" stroke-width="1"/>
+  <circle cx="15" cy="16" r="3.6" fill="#A855F7"/>
+  <text x="26" y="20" fill="#334155" font-size="10.8" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">THREE.JS / R3F</text>
+</g>
+<g transform="translate(516, 298)">
+  <rect x="0" y="0" width="172" height="32" rx="16" fill="rgba(15,23,42,0.055)" stroke="rgba(79,70,229,0.20)" stroke-width="1"/>
+  <circle cx="15" cy="16" r="3.6" fill="#22D3EE"/>
+  <text x="26" y="20" fill="#334155" font-size="10.8" font-weight="700" letter-spacing="0.7" font-family="ui-monospace, 'Cascadia Code', Consolas, monospace">KOTLIN · TS · JAVA</text>
+</g>
+
+    <!-- Right 3D Sculpt and Orbital Rig -->
+    <g>
+      <ellipse cx="982" cy="212" rx="160" ry="47" transform="rotate(-18 982 212)" fill="none" stroke="#7C3AED" stroke-width="1.3" stroke-opacity="0.38" stroke-dasharray="10 8" class="orbit-flow"/>
+      <ellipse cx="982" cy="212" rx="140" ry="58" transform="rotate(24 982 212)" fill="none" stroke="#0284C7" stroke-width="1.2" stroke-opacity="0.44" stroke-dasharray="18 10" class="orbit-flow-rev"/>
+
+      <!-- Floating PBR Polyhedron + Wireframe Cage -->
+      <g class="sculpt-float" filter="url(#glow-soft)">
+        <line x1="890.5" y1="278.3" x2="885.0" y2="161.8" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="890.5" y1="278.3" x2="992.9" y2="305.3" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="992.9" y1="305.3" x2="939.7" y2="224.5" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="890.5" y1="278.3" x2="939.7" y2="224.5" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="939.7" y1="224.5" x2="885.0" y2="161.8" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="981.1" y1="133.4" x2="939.7" y2="224.5" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="981.1" y1="133.4" x2="885.0" y2="161.8" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="1039.9" y1="216.9" x2="992.9" y2="305.3" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="1039.9" y1="216.9" x2="939.7" y2="224.5" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="992.9" y1="305.3" x2="1084.7" y2="265.1" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="981.1" y1="133.4" x2="968.9" y2="99.8" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="981.1" y1="133.4" x2="1074.0" y2="145.4" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="981.1" y1="133.4" x2="1039.9" y2="216.9" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="1074.0" y1="145.4" x2="1039.9" y2="216.9" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<line x1="1039.9" y1="216.9" x2="1084.7" y2="265.1" stroke="#7C3AED" stroke-width="0.9" stroke-opacity="0.18" stroke-dasharray="3 3"/>
+<polygon points="918.4,258.1 982.9,283.5 989.6,276.8" fill="#b2ffff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="989.6,276.8 982.9,283.5 1053.3,248.9" fill="#a6ffff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="918.4,258.1 914.6,177.1 924.9,207.2" fill="#eabfff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="1045.9,165.7 1053.3,248.9 1025.4,199.2" fill="#4ccaff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="924.9,207.2 914.6,177.1 972.9,134.0" fill="#ff93c2" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="1045.9,165.7 1025.4,199.2 972.9,134.0" fill="#a196d7" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="918.4,258.1 924.9,207.2 982.9,283.5" fill="#db8dff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="1025.4,199.2 1053.3,248.9 982.9,283.5" fill="#7cc9ff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="972.9,134.0 1025.4,199.2 924.9,207.2" fill="#ffe8ff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="982.9,283.5 924.9,207.2 1025.4,199.2" fill="#e5abff" fill-opacity="0.94" stroke="rgba(255,255,255,0.52)" stroke-width="0.9" stroke-linejoin="round"/>
+<line x1="899.8" y1="205.1" x2="885.0" y2="161.8" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="890.5" y1="278.3" x2="899.8" y2="205.1" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="983.2" y1="315.0" x2="899.8" y2="205.1" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="890.5" y1="278.3" x2="983.2" y2="315.0" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="983.2" y1="315.0" x2="992.9" y2="305.3" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="899.8" y1="205.1" x2="1044.4" y2="193.6" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="983.2" y1="315.0" x2="1044.4" y2="193.6" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="968.9" y1="99.8" x2="885.0" y2="161.8" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="968.9" y1="99.8" x2="899.8" y2="205.1" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="983.2" y1="315.0" x2="1084.7" y2="265.1" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="1074.0" y1="145.4" x2="1044.4" y2="193.6" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="968.9" y1="99.8" x2="1044.4" y2="193.6" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="1074.0" y1="145.4" x2="968.9" y2="99.8" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="1074.0" y1="145.4" x2="1084.7" y2="265.1" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<line x1="1084.7" y1="265.1" x2="1044.4" y2="193.6" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.56"/>
+<circle cx="890.5" cy="278.3" r="3" fill="#FF8C42"/>
+<circle cx="983.2" cy="315.0" r="2" fill="#6366F1"/>
+<circle cx="1074.0" cy="145.4" r="3" fill="#FF8C42"/>
+<circle cx="968.9" cy="99.8" r="2" fill="#6366F1"/>
+<circle cx="899.8" cy="205.1" r="2" fill="#6366F1"/>
+<circle cx="1084.7" cy="265.1" r="2" fill="#6366F1"/>
+<circle cx="1044.4" cy="193.6" r="3" fill="#FF8C42"/>
+<circle cx="885.0" cy="161.8" r="2" fill="#6366F1"/>
+      </g>
+
+      <!-- Front Specular Orbital Arc + Orbiting Light Particle -->
+      <path d="M 830 261 A 160 47 -18 0 0 1134 163" fill="none" stroke="#EA580C" stroke-width="2" stroke-opacity="0.80" stroke-linecap="round"/>
+      <circle r="4.0" fill="#FFFFFF" filter="url(#glow-soft)">
+        <animateMotion dur="6.5s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#orbit-path"/>
+        </animateMotion>
+      </circle>
+
+      <!-- Viewport Scene Telemetry Badge (cleanly cleared above rings) -->
+      <g transform="translate(744, 58)">
+        <rect x="0" y="0" width="148" height="42" rx="10" fill="rgba(255,255,255,0.88)" stroke="rgba(124,58,237,0.26)" stroke-width="1"/>
+        <text x="12" y="17" fill="#475569" font-size="9.2" font-weight="700" letter-spacing="1.0" font-family="ui-monospace, Consolas, monospace">MESH // ICO_PBR</text>
+        <text x="12" y="33" fill="#0284C7" font-size="10.6" font-weight="700" font-family="ui-monospace, Consolas, monospace">VERTS: 12 · TRIS: 20</text>
+      </g>
+
+      <!-- Blender 3D Viewport XYZ Axis Gizmo -->
+      <g transform="translate(1134, 322)">
+        <circle cx="0" cy="0" r="32" fill="rgba(255,255,255,0.88)" stroke="rgba(124,58,237,0.26)" stroke-width="1"/>
+        <line x1="0" y1="0" x2="20" y2="7" stroke="#FF4D6D" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="-18" y2="9" stroke="#22C55E" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="0" y2="-21" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="21" cy="7.5" r="5.8" fill="#FF4D6D"/>
+        <circle cx="-19" cy="9.5" r="5.8" fill="#22C55E"/>
+        <circle cx="0" cy="-22" r="5.8" fill="#38BDF8"/>
+        <text x="21" y="10.2" text-anchor="middle" fill="#FFFFFF" font-size="7.6" font-weight="800" font-family="sans-serif">X</text>
+        <text x="-19" y="12.2" text-anchor="middle" fill="#FFFFFF" font-size="7.6" font-weight="800" font-family="sans-serif">Y</text>
+        <text x="0" y="-19.3" text-anchor="middle" fill="#FFFFFF" font-size="7.6" font-weight="800" font-family="sans-serif">Z</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="378" rx="20" fill="none" stroke="url(#border-grad)" stroke-width="1.6"/>
+</svg>
