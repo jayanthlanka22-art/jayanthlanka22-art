@@ -52,7 +52,7 @@
     <!-- Column 1 (400px): Leica / Braun Language Spectrum Dial -->
     <g>
       <text x="26" y="63" fill="#646C7A" font-size="8.9" font-weight="700" letter-spacing="1.2" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">LANGUAGE SPECTRUM</text>
-      <text x="378" y="63" text-anchor="end" fill="#646C7A" font-size="8.5" font-weight="600" letter-spacing="0.65" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">940.1 KB INDEXED</text>
+      <text x="378" y="63" text-anchor="end" fill="#646C7A" font-size="8.5" font-weight="600" letter-spacing="0.65" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">1.37 MB INDEXED</text>
 
       <!-- Rotating Compass Hairline + 36 Radial Outer Degree Ticks -->
       <circle cx="96" cy="159" r="66.0" fill="none" stroke="#B8C0CE" stroke-opacity="0.52" stroke-width="0.9" stroke-dasharray="1.5 6.5" class="tel-dial-spin"/>
@@ -61,15 +61,15 @@
       <!-- 5-Stop Segmented Donut Spectrum -->
       <circle cx="96" cy="159" r="45.5" fill="none" stroke="#ECEEF2" stroke-width="9.5"/>
       <g>
-      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#E8540D" stroke-width="9.5" stroke-dasharray="146.76 139.12" stroke-dashoffset="0.00" transform="rotate(-90 96 159)"/>
-      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#334155" stroke-width="9.5" stroke-dasharray="61.99 223.89" stroke-dashoffset="-149.16" transform="rotate(-90 96 159)"/>
-      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#B86A3C" stroke-width="9.5" stroke-dasharray="55.90 229.98" stroke-dashoffset="-213.55" transform="rotate(-90 96 159)"/>
-      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#64748B" stroke-width="9.5" stroke-dasharray="5.03 280.86" stroke-dashoffset="-271.86" transform="rotate(-90 96 159)"/>
+      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#E8540D" stroke-width="9.5" stroke-dasharray="162.74 123.15" stroke-dashoffset="0.00" transform="rotate(-90 96 159)"/>
+      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#334155" stroke-width="9.5" stroke-dasharray="61.17 224.72" stroke-dashoffset="-165.14" transform="rotate(-90 96 159)"/>
+      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#B86A3C" stroke-width="9.5" stroke-dasharray="41.58 244.30" stroke-dashoffset="-228.70" transform="rotate(-90 96 159)"/>
+      <circle cx="96" cy="159" r="45.5" fill="none" stroke="#64748B" stroke-width="9.5" stroke-dasharray="4.20 281.68" stroke-dashoffset="-272.68" transform="rotate(-90 96 159)"/>
       <circle cx="96" cy="159" r="45.5" fill="none" stroke="#94A3B8" stroke-width="9.5" stroke-dasharray="4.20 281.68" stroke-dashoffset="-279.28" transform="rotate(-90 96 159)"/>
       </g>
       <circle cx="96" cy="159" r="33.0" fill="#FAFAFB"/>
       <g><line x1="130.4" y1="159.0" x2="133.6" y2="159.0" stroke="#CBD5E1" stroke-width="0.95"/><line x1="129.2" y1="167.9" x2="131.0" y2="168.4" stroke="#CBD5E1" stroke-width="0.6"/><line x1="125.8" y1="176.2" x2="127.4" y2="177.1" stroke="#CBD5E1" stroke-width="0.6"/><line x1="120.3" y1="183.3" x2="122.6" y2="185.6" stroke="#CBD5E1" stroke-width="0.95"/><line x1="113.2" y1="188.8" x2="114.1" y2="190.4" stroke="#CBD5E1" stroke-width="0.6"/><line x1="104.9" y1="192.2" x2="105.4" y2="194.0" stroke="#CBD5E1" stroke-width="0.6"/><line x1="96.0" y1="193.4" x2="96.0" y2="196.6" stroke="#CBD5E1" stroke-width="0.95"/><line x1="87.1" y1="192.2" x2="86.6" y2="194.0" stroke="#CBD5E1" stroke-width="0.6"/><line x1="78.8" y1="188.8" x2="77.9" y2="190.4" stroke="#CBD5E1" stroke-width="0.6"/><line x1="71.7" y1="183.3" x2="69.4" y2="185.6" stroke="#CBD5E1" stroke-width="0.95"/><line x1="66.2" y1="176.2" x2="64.6" y2="177.1" stroke="#CBD5E1" stroke-width="0.6"/><line x1="62.8" y1="167.9" x2="61.0" y2="168.4" stroke="#CBD5E1" stroke-width="0.6"/><line x1="61.6" y1="159.0" x2="58.4" y2="159.0" stroke="#CBD5E1" stroke-width="0.95"/><line x1="62.8" y1="150.1" x2="61.0" y2="149.6" stroke="#CBD5E1" stroke-width="0.6"/><line x1="66.2" y1="141.8" x2="64.6" y2="140.9" stroke="#CBD5E1" stroke-width="0.6"/><line x1="71.7" y1="134.7" x2="69.4" y2="132.4" stroke="#CBD5E1" stroke-width="0.95"/><line x1="78.8" y1="129.2" x2="77.9" y2="127.6" stroke="#CBD5E1" stroke-width="0.6"/><line x1="87.1" y1="125.8" x2="86.6" y2="124.0" stroke="#CBD5E1" stroke-width="0.6"/><line x1="96.0" y1="124.6" x2="96.0" y2="121.4" stroke="#CBD5E1" stroke-width="0.95"/><line x1="104.9" y1="125.8" x2="105.4" y2="124.0" stroke="#CBD5E1" stroke-width="0.6"/><line x1="113.2" y1="129.2" x2="114.1" y2="127.6" stroke="#CBD5E1" stroke-width="0.6"/><line x1="120.3" y1="134.7" x2="122.6" y2="132.4" stroke="#CBD5E1" stroke-width="0.95"/><line x1="125.8" y1="141.8" x2="127.4" y2="140.9" stroke="#CBD5E1" stroke-width="0.6"/><line x1="129.2" y1="150.1" x2="131.0" y2="149.6" stroke="#CBD5E1" stroke-width="0.6"/></g>
-      <text x="96" y="158.5" text-anchor="middle" fill="#0E1014" font-size="16.4" font-weight="800" letter-spacing="-0.3" font-variant-numeric="tabular-nums" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">54.7%</text>
+      <text x="96" y="158.5" text-anchor="middle" fill="#0E1014" font-size="16.4" font-weight="800" letter-spacing="-0.3" font-variant-numeric="tabular-nums" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">60.7%</text>
       <text x="96" y="171.2" text-anchor="middle" fill="#E8540D" font-size="7.5" font-weight="700" letter-spacing="0.85" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TYPESCRIPT</text>
 
       <!-- Tabular Top-5 Legend -->
@@ -77,35 +77,35 @@
       <g>
         <rect x="176" y="87.5" width="6" height="6" rx="1.5" fill="#E8540D"/>
         <text x="188" y="95" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">TypeScript</text>
-        <text x="378" y="95" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">54.7%</text>
+        <text x="378" y="95" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">60.7%</text>
         <rect x="176" y="101.5" width="202" height="2.8" rx="1.4" fill="#F1F3F7"/>
-        <rect x="176" y="101.5" width="110.5" height="2.8" rx="1.4" fill="#E8540D"/>
+        <rect x="176" y="101.5" width="122.7" height="2.8" rx="1.4" fill="#E8540D"/>
       </g>
       <g>
         <rect x="176" y="119.5" width="6" height="6" rx="1.5" fill="#334155"/>
-        <text x="188" y="127" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Java</text>
-        <text x="378" y="127" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">22.6%</text>
+        <text x="188" y="127" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">JavaScript</text>
+        <text x="378" y="127" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">22.3%</text>
         <rect x="176" y="133.5" width="202" height="2.8" rx="1.4" fill="#F1F3F7"/>
-        <rect x="176" y="133.5" width="45.7" height="2.8" rx="1.4" fill="#334155"/>
+        <rect x="176" y="133.5" width="45.1" height="2.8" rx="1.4" fill="#334155"/>
       </g>
       <g>
         <rect x="176" y="151.5" width="6" height="6" rx="1.5" fill="#B86A3C"/>
-        <text x="188" y="159" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">JavaScript</text>
-        <text x="378" y="159" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">20.4%</text>
+        <text x="188" y="159" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Java</text>
+        <text x="378" y="159" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">15.2%</text>
         <rect x="176" y="165.5" width="202" height="2.8" rx="1.4" fill="#F1F3F7"/>
-        <rect x="176" y="165.5" width="41.2" height="2.8" rx="1.4" fill="#B86A3C"/>
+        <rect x="176" y="165.5" width="30.7" height="2.8" rx="1.4" fill="#B86A3C"/>
       </g>
       <g>
         <rect x="176" y="183.5" width="6" height="6" rx="1.5" fill="#64748B"/>
         <text x="188" y="191" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">CSS</text>
-        <text x="378" y="191" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">1.8%</text>
+        <text x="378" y="191" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">1.4%</text>
         <rect x="176" y="197.5" width="202" height="2.8" rx="1.4" fill="#F1F3F7"/>
         <rect x="176" y="197.5" width="4.5" height="2.8" rx="1.4" fill="#64748B"/>
       </g>
       <g>
         <rect x="176" y="215.5" width="6" height="6" rx="1.5" fill="#94A3B8"/>
         <text x="188" y="223" fill="#0E1014" font-size="10.8" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">HTML</text>
-        <text x="378" y="223" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">0.4%</text>
+        <text x="378" y="223" text-anchor="end" fill="#4B5563" font-size="9.9" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">0.3%</text>
         <rect x="176" y="229.5" width="202" height="2.8" rx="1.4" fill="#F1F3F7"/>
         <rect x="176" y="229.5" width="4.5" height="2.8" rx="1.4" fill="#94A3B8"/>
       </g>
@@ -118,11 +118,11 @@
       
       <g>
         <text x="422" y="95" fill="#646C7A" font-size="8.4" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">YEARLY CONTRIBUTIONS</text>
-        <text x="768" y="95" text-anchor="end" fill="#0E1014" font-size="11.0" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">99<tspan fill="#646C7A" font-size="8.7" font-weight="600"> · 87 COMMITS</tspan></text>
+        <text x="768" y="95" text-anchor="end" fill="#0E1014" font-size="11.0" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">106<tspan fill="#646C7A" font-size="8.7" font-weight="600"> · 94 COMMITS</tspan></text>
         <rect x="422" y="104" width="346" height="6.4" rx="3.2" fill="#F1F3F7"/>
         <line x1="508.5" y1="104" x2="508.5" y2="110.4" stroke="rgba(14,16,20,0.12)" stroke-width="0.75"/><line x1="595.0" y1="104" x2="595.0" y2="110.4" stroke="rgba(14,16,20,0.12)" stroke-width="1.0"/><line x1="681.5" y1="104" x2="681.5" y2="110.4" stroke="rgba(14,16,20,0.12)" stroke-width="0.75"/>
-        <rect x="422" y="104" width="243.8" height="6.4" rx="3.2" fill="url(#tel-light-bar-tungsten)"/>
-        <rect x="662.8" y="104.8" width="2.4" height="4.8" rx="1" fill="#C23B04" opacity="0.94"/>
+        <rect x="422" y="104" width="247.1" height="6.4" rx="3.2" fill="url(#tel-light-bar-tungsten)"/>
+        <rect x="666.1" y="104.8" width="2.4" height="4.8" rx="1" fill="#C23B04" opacity="0.94"/>
       </g>
       <g>
         <text x="422" y="133.5" fill="#646C7A" font-size="8.4" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">PUBLIC REPOSITORIES</text>
@@ -134,11 +134,11 @@
       </g>
       <g>
         <text x="422" y="172" fill="#646C7A" font-size="8.4" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">ACTIVE BUILD DAYS</text>
-        <text x="768" y="172" text-anchor="end" fill="#0E1014" font-size="11.0" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">31 DAYS<tspan fill="#646C7A" font-size="8.7" font-weight="600"> · 3.2/DAY</tspan></text>
+        <text x="768" y="172" text-anchor="end" fill="#0E1014" font-size="11.0" font-weight="700" font-variant-numeric="tabular-nums" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">32 DAYS<tspan fill="#646C7A" font-size="8.7" font-weight="600"> · 3.3/DAY</tspan></text>
         <rect x="422" y="181" width="346" height="6.4" rx="3.2" fill="#F1F3F7"/>
         <line x1="508.5" y1="181" x2="508.5" y2="187.4" stroke="rgba(14,16,20,0.12)" stroke-width="0.75"/><line x1="595.0" y1="181" x2="595.0" y2="187.4" stroke="rgba(14,16,20,0.12)" stroke-width="1.0"/><line x1="681.5" y1="181" x2="681.5" y2="187.4" stroke="rgba(14,16,20,0.12)" stroke-width="0.75"/>
-        <rect x="422" y="181" width="181.5" height="6.4" rx="3.2" fill="url(#tel-light-bar-titanium)"/>
-        <rect x="600.5" y="181.8" width="2.4" height="4.8" rx="1" fill="#E8540D" opacity="0.94"/>
+        <rect x="422" y="181" width="185.3" height="6.4" rx="3.2" fill="url(#tel-light-bar-titanium)"/>
+        <rect x="604.3" y="181.8" width="2.4" height="4.8" rx="1" fill="#E8540D" opacity="0.94"/>
       </g>
       <g>
         <text x="422" y="210.5" fill="#646C7A" font-size="8.4" font-weight="700" letter-spacing="0.95" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">PEAK DAILY OUTPUT</text>
@@ -169,8 +169,8 @@
         <rect x="0" y="0" width="360" height="35" rx="6" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
         <line x1="6" y1="1" x2="354" y2="1" stroke="rgba(255,255,255,0.92)" stroke-width="0.9"/>
         <circle cx="13.5" cy="17.5" r="3.1" fill="#E8540D" class="tel-live-pulse"/>
-        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Student_Grade_Tracker</text>
-        <text x="285" y="20.8" text-anchor="end" fill="#4B5563" font-size="8.9" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Java</text>
+        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">portfolio</text>
+        <text x="285" y="20.8" text-anchor="end" fill="#4B5563" font-size="8.9" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TypeScript</text>
         <rect x="293" y="8.5" width="59" height="18" rx="4" fill="rgba(232,84,13,0.08)" stroke="rgba(232,84,13,0.32)" stroke-width="1"/>
         <text x="322.5" y="20.3" text-anchor="middle" fill="#E8540D" font-size="8.1" font-weight="700" letter-spacing="0.45" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TODAY</text>
       </g>
@@ -178,7 +178,7 @@
         <rect x="0" y="0" width="360" height="35" rx="6" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
         <line x1="6" y1="1" x2="354" y2="1" stroke="rgba(255,255,255,0.92)" stroke-width="0.9"/>
         <circle cx="13.5" cy="17.5" r="2.5" fill="#64748B"/>
-        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">codealpha_tasks</text>
+        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Student_Grade_Tracker</text>
         <text x="285" y="20.8" text-anchor="end" fill="#4B5563" font-size="8.9" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Java</text>
         <rect x="293" y="8.5" width="59" height="18" rx="4" fill="rgba(232,84,13,0.08)" stroke="rgba(232,84,13,0.32)" stroke-width="1"/>
         <text x="322.5" y="20.3" text-anchor="middle" fill="#E8540D" font-size="8.1" font-weight="700" letter-spacing="0.45" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TODAY</text>
@@ -187,7 +187,7 @@
         <rect x="0" y="0" width="360" height="35" rx="6" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
         <line x1="6" y1="1" x2="354" y2="1" stroke="rgba(255,255,255,0.92)" stroke-width="0.9"/>
         <circle cx="13.5" cy="17.5" r="2.5" fill="#64748B"/>
-        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">hotel-reservation-system</text>
+        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">codealpha_tasks</text>
         <text x="285" y="20.8" text-anchor="end" fill="#4B5563" font-size="8.9" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Java</text>
         <rect x="293" y="8.5" width="59" height="18" rx="4" fill="rgba(232,84,13,0.08)" stroke="rgba(232,84,13,0.32)" stroke-width="1"/>
         <text x="322.5" y="20.3" text-anchor="middle" fill="#E8540D" font-size="8.1" font-weight="700" letter-spacing="0.45" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TODAY</text>
@@ -196,7 +196,7 @@
         <rect x="0" y="0" width="360" height="35" rx="6" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
         <line x1="6" y1="1" x2="354" y2="1" stroke="rgba(255,255,255,0.92)" stroke-width="0.9"/>
         <circle cx="13.5" cy="17.5" r="2.5" fill="#64748B"/>
-        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">Stock_Trading_Platform</text>
+        <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">hotel-reservation-system</text>
         <text x="285" y="20.8" text-anchor="end" fill="#4B5563" font-size="8.9" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">Java</text>
         <rect x="293" y="8.5" width="59" height="18" rx="4" fill="rgba(232,84,13,0.08)" stroke="rgba(232,84,13,0.32)" stroke-width="1"/>
         <text x="322.5" y="20.3" text-anchor="middle" fill="#E8540D" font-size="8.1" font-weight="700" letter-spacing="0.45" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TODAY</text>
