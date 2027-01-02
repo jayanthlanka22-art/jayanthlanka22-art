@@ -172,7 +172,7 @@
         <text x="24.5" y="21.2" fill="#0E1014" font-size="11.0" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif">portfolio</text>
         <text x="285" y="20.8" text-anchor="end" fill="#4B5563" font-size="8.9" font-weight="600" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TypeScript</text>
         <rect x="293" y="8.5" width="59" height="18" rx="4" fill="rgba(232,84,13,0.08)" stroke="rgba(232,84,13,0.32)" stroke-width="1"/>
-        <text x="322.5" y="20.3" text-anchor="middle" fill="#E8540D" font-size="8.1" font-weight="700" letter-spacing="0.45" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">TODAY</text>
+        <text x="322.5" y="20.3" text-anchor="middle" fill="#E8540D" font-size="8.1" font-weight="700" letter-spacing="0.45" font-family="ui-monospace, 'SFMono-Regular', 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace">1D AGO</text>
       </g>
       <g transform="translate(812, 122)">
         <rect x="0" y="0" width="360" height="35" rx="6" fill="#FFFFFF" stroke="#DDE1E9" stroke-width="1"/>
